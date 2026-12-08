@@ -128,3 +128,12 @@ def test_weighted_rrf_prefers_the_heavier_signal() -> None:
     assert rrf_fuse(keyword, vector, limit=2)[0].item_id == 10  # tie -> lower id
     assert rrf_fuse(keyword, vector, limit=2, vector_weight=3)[0].item_id == 20
     assert rrf_fuse(keyword, vector, limit=2, vector_weight=0.3)[0].item_id == 10
+
+
+def test_vector_margin_drops_the_long_tail() -> None:
+    from ganjeh_core.search.scoring import ChunkHit, within_margin
+
+    hits = [ChunkHit(1, 1, 0.90), ChunkHit(2, 2, 0.88), ChunkHit(3, 3, 0.80)]
+    assert [h.item_id for h in within_margin(hits, 0.03)] == [1, 2]
+    assert within_margin(hits, None) == hits
+    assert within_margin([], 0.03) == []

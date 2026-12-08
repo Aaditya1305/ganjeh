@@ -29,6 +29,8 @@ from ganjeh_core.search.scoring import K1, B, idf
 HERE = Path(__file__).parent
 DATA = HERE / "data"
 K_VALUES = (1, 5, 10)
+VECTOR_WEIGHT = 1.0
+VECTOR_MARGIN: float | None = None
 
 
 def load_jsonl(path: Path) -> list[dict[str, Any]]:
@@ -139,7 +141,7 @@ def evaluate(
         )
 
     embedder = build_embedder(embedder_spec)
-    index = MemoryIndex(embedder)
+    index = MemoryIndex(embedder, vector_weight=VECTOR_WEIGHT, vector_margin=VECTOR_MARGIN)
     start = time.perf_counter()
     for row in corpus:
         index.add(ids[row["id"]], row["text"])
@@ -171,7 +173,11 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--embedder", action="append", help="none | hash | local:<model>")
     parser.add_argument("--out", type=Path, default=HERE / "results" / "latest.json")
+    parser.add_argument("--vector-weight", type=float, default=1.0)
+    parser.add_argument("--vector-margin", type=float, default=None)
     args = parser.parse_args()
+    global VECTOR_WEIGHT, VECTOR_MARGIN
+    VECTOR_WEIGHT, VECTOR_MARGIN = args.vector_weight, args.vector_margin
     corpus = load_jsonl(DATA / "corpus.jsonl")
     queries = load_jsonl(DATA / "queries.jsonl")
     report: dict[str, Any] = {

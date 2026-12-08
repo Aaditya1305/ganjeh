@@ -41,6 +41,8 @@ class Settings(BaseSettings):
     embedding_cache_dir: str | None = None
     # weight of the vector ranking in Reciprocal Rank Fusion (keyword = 1); see eval/README.md
     hybrid_vector_weight: float = 5.0  # chosen on the dev split for multilingual-e5-small
+    # drop vector hits more than this below the best similarity (None = keep all)
+    vector_margin: float | None = 0.03
 
     # optional LLM for /ask, summaries and tags: any OpenAI-compatible endpoint
     # (Ollama, vLLM, llama.cpp, OpenRouter, ...) or none

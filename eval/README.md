@@ -58,7 +58,16 @@ What this says:
 | multilingual-e5-small | 5 | 0.821 | 0.952 [0.917, 0.982] | **0.940** [0.905, 0.976] | 0.851 [0.803, 0.895] |
 | MiniLM-L12-v2 | 0.5 | 0.821 | 0.833 | **0.863** [0.810, 0.911] | 0.799 |
 
-Ganjeh ships e5-small with weight 5 (`GANJEH_HYBRID_VECTOR_WEIGHT`). Hybrid stays
+**Shipped configuration** (e5-small, vector weight 5, similarity margin 0.03), all
+336 queries — note the weight was chosen on the dev half of these queries:
+
+| | R@1 | R@5 | R@10 | MRR@10 |
+|---|---|---|---|---|
+| Ganjeh hybrid (default) | 0.786 | **0.938** | 0.955 | **0.852** |
+
+Ganjeh ships e5-small with weight 5 (`GANJEH_HYBRID_VECTOR_WEIGHT`) and drops
+vector hits more than 0.03 below the best similarity (`GANJEH_VECTOR_MARGIN`),
+which keeps the right item for 98.8% of queries while hiding unrelated results. Hybrid stays
 the default although vector-only scores marginally higher here (overlapping CIs):
 real archives contain exact tokens — card numbers, IDs, passwords, error codes —
 that this benchmark under-represents and BM25 matches reliably.

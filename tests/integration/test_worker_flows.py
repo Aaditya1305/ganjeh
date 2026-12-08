@@ -231,8 +231,8 @@ async def test_ask_with_and_without_llm(worker: WorkerContext) -> None:
     await say(worker, msg("رمز وای‌فای کافه: ۸۸۷۷۶۶۵۵"))
     await say(worker, msg("لیست خرید: نان و شیر"))
     plain = await say(worker, msg("/ask رمز وای فای کافه چیه؟"))
-    assert "[1]" in plain
-    assert "مدل زبانی فعال نیست" in plain
+    assert "[۱]" in plain
+    assert "مدل زبانی روی این سرور فعال نیست" in plain
     worker.llm = FakeLLM()
     answered = await say(worker, msg("/ask رمز وای فای کافه چیه؟"))
     assert answered.startswith("رمز وای‌فای کافه ۸۸۷۷۶۶۵۵ است [1].")  # invalid [9] removed

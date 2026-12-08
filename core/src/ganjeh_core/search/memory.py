@@ -12,7 +12,14 @@ from dataclasses import dataclass, field
 
 from ganjeh_core.providers.embeddings import EmbeddingProvider
 from ganjeh_core.search.chunking import chunk_text
-from ganjeh_core.search.scoring import ChunkHit, SearchHit, bm25_term, idf, rrf_fuse
+from ganjeh_core.search.scoring import (
+    ChunkHit,
+    SearchHit,
+    bm25_term,
+    idf,
+    rrf_fuse,
+    within_margin,
+)
 from ganjeh_core.text import query_terms, term_frequencies
 
 
@@ -30,6 +37,7 @@ class _Chunk:
 class MemoryIndex:
     embedder: EmbeddingProvider | None = None
     vector_weight: float = 1.0
+    vector_margin: float | None = None
     chunks: list[_Chunk] = field(default_factory=list)
     _postings: dict[str, list[int]] = field(default_factory=lambda: defaultdict(list))
 
@@ -68,7 +76,8 @@ class MemoryIndex:
             (_cosine(q, chunk.vector), chunk) for chunk in self.chunks if chunk.vector is not None
         ]
         scored.sort(key=lambda pair: (-pair[0], pair[1].chunk_id))
-        return [ChunkHit(c.chunk_id, c.item_id, s) for s, c in scored[:limit]]
+        hits = [ChunkHit(c.chunk_id, c.item_id, s) for s, c in scored[:limit]]
+        return within_margin(hits, self.vector_margin)
 
     def search(self, query: str, limit: int = 10, mode: str = "hybrid") -> list[SearchHit]:
         keyword = self.keyword(query) if mode in ("hybrid", "keyword") else []

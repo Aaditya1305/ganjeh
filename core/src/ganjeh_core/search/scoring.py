@@ -43,6 +43,19 @@ class SearchHit:
     match: str  # "keyword", "vector" or "both"
 
 
+def within_margin(hits: Sequence[ChunkHit], margin: float | None) -> list[ChunkHit]:
+    """Keep vector hits whose similarity is within ``margin`` of the best one.
+
+    A vector search always returns *something*; this drops the long tail of
+    unrelated items. 0.03 keeps 98.8% of relevant items on the benchmark
+    (multilingual-e5-small) while removing most unrelated ones.
+    """
+    if margin is None or not hits:
+        return list(hits)
+    best = max(hit.score for hit in hits)
+    return [hit for hit in hits if hit.score >= best - margin]
+
+
 def collapse_to_items(hits: Iterable[ChunkHit]) -> list[ChunkHit]:
     """Keep the best chunk per item, preserving rank order."""
     seen: set[int] = set()

@@ -213,14 +213,19 @@ async def cmd_ask(w: WorkerContext, user: UserContext, msg: IncomingMessage) -> 
     result = await answer(question, sources, w.llm)
     if not result.sources:
         return result.text
+    if not result.used_llm:
+        lines = ["🔎 مدل زبانی روی این سرور فعال نیست؛ مرتبط‌ترین موارد آرشیوت:"]
+        for source in result.sources[:3]:
+            lines.append(
+                f"[{num(source.number)}] {snippet(source.text, 200)} — {replies.item_ref(source.item_id)}"
+            )
+        return "\n\n".join(lines)
     lines = [result.text, "", "منابع:"]
     for source in result.sources:
         if source.number in result.cited:
             lines.append(
                 f"[{num(source.number)}] {source.label} — {replies.item_ref(source.item_id)}"
             )
-    if not result.used_llm:
-        lines.append("\n(مدل زبانی فعال نیست؛ مرتبط‌ترین بخش‌های آرشیو نمایش داده شد.)")
     return "\n".join(lines)
 
 

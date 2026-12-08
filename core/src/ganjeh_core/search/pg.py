@@ -23,7 +23,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from ganjeh_core.db.models import Chunk, ChunkTerm, Item, ItemTag
 from ganjeh_core.providers.embeddings import EmbeddingProvider
 from ganjeh_core.search.chunking import chunk_text
-from ganjeh_core.search.scoring import K1, B, ChunkHit, SearchHit, rrf_fuse
+from ganjeh_core.search.scoring import K1, B, ChunkHit, SearchHit, rrf_fuse, within_margin
 from ganjeh_core.store import UserContext, normalize_tag
 from ganjeh_core.text import query_terms, term_frequencies
 
@@ -62,9 +62,15 @@ _BM25_SQL = text(
 
 
 class PgSearch:
-    def __init__(self, embedder: EmbeddingProvider | None, vector_weight: float = 1.0) -> None:
+    def __init__(
+        self,
+        embedder: EmbeddingProvider | None,
+        vector_weight: float = 1.0,
+        vector_margin: float | None = None,
+    ) -> None:
         self.embedder = embedder
         self.vector_weight = vector_weight
+        self.vector_margin = vector_margin
 
     async def index_item(
         self, session: AsyncSession, ctx: UserContext, item_id: int, content: str
@@ -160,7 +166,8 @@ class PgSearch:
                 )
             )
         rows = await session.execute(stmt)
-        return [ChunkHit(int(r.id), int(r.item_id), 1.0 - float(r.distance)) for r in rows]
+        hits = [ChunkHit(int(r.id), int(r.item_id), 1.0 - float(r.distance)) for r in rows]
+        return within_margin(hits, self.vector_margin)
 
     async def search(
         self,
