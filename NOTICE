@@ -1,0 +1,13 @@
+Ganjeh
+Copyright (c) 2026 Abolfazl Ranjbaran — MIT License
+
+This project adapts code and ideas from:
+
+- docubot (https://github.com/Abolfazlrwm/docubot), MIT License —
+  Reciprocal Rank Fusion and the embedding/LLM provider pattern.
+- rategate (https://github.com/Abolfazlrwm/rategate), Apache License 2.0 —
+  token-bucket Redis Lua script (core/src/ganjeh_core/ratelimit.py).
+
+It depends on bank-sms-ir (MIT) and, at development time, persianeval (Apache-2.0).
+Sokhan (PolyForm Noncommercial 1.0.0) is an optional, separately deployed service and
+is not distributed with Ganjeh.
