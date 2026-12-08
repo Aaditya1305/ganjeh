@@ -1,0 +1,123 @@
+from __future__ import annotations
+
+import pytest
+from sqlalchemy import text
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
+
+from ganjeh_core.db.session import transaction
+from ganjeh_core.providers.embeddings import HashEmbedding
+from ganjeh_core.search.memory import MemoryIndex
+from ganjeh_core.search.pg import PgSearch
+from ganjeh_core.store import Store
+
+DOCS = [
+    "رسید قسط وام مسکن بانک ملت برای آذر ماه پرداخت شد",
+    "لیست خرید: نان، شیر، پنیر و گوجه برای صبحانه",
+    "مقاله‌ای درباره‌ی یادگیری ماشین و شبکه‌های عصبی به زبان فارسی",
+    "آدرس مطب دکتر دندانپزشک در خیابان چهارباغ اصفهان",
+    "کتاب‌های پیشنهادی برای مطالعه در تعطیلات نوروز",
+    "رمز وای‌فای کافه: ۸۸۷۷۶۶۵۵",
+]
+
+
+@pytest.fixture
+def search() -> PgSearch:
+    return PgSearch(HashEmbedding(64))
+
+
+async def _seed(sessions: async_sessionmaker[AsyncSession], store: Store, search: PgSearch):
+    async with transaction(sessions) as s:
+        ctx = await store.get_or_create_user(s, "telegram", 1, 1)
+        ids = []
+        for doc in DOCS:
+            item_id = await store.create_item(s, ctx, kind="text", source="telegram", body=doc)
+            await search.index_item(s, ctx, item_id, doc)
+            ids.append(item_id)
+    return ctx, ids
+
+
+async def test_keyword_search_handles_persian_spelling_variants(
+    sessions: async_sessionmaker[AsyncSession], store: Store, search: PgSearch
+) -> None:
+    ctx, ids = await _seed(sessions, store, search)
+    async with sessions() as s:
+        for query, expected in [
+            ("قسط وام", ids[0]),
+            ("كتابها نوروز", ids[4]),  # Arabic kaf, no ZWNJ
+            ("رمز وای فای", ids[5]),
+            ("88776655", ids[5]),  # ASCII digits find Persian digits
+            ("دندانپزشک اصفهان", ids[3]),
+        ]:
+            hits = await search.keyword(s, ctx, query)
+            assert hits, query
+            assert hits[0].item_id == expected, query
+
+
+async def test_postgres_bm25_matches_reference_implementation(
+    sessions: async_sessionmaker[AsyncSession], store: Store, search: PgSearch
+) -> None:
+    ctx, ids = await _seed(sessions, store, search)
+    memory = MemoryIndex()
+    for item_id, doc in zip(ids, DOCS, strict=True):
+        memory.add(item_id, doc)
+    async with sessions() as s:
+        for query in ["قسط وام بانک", "خرید نان", "یادگیری ماشین فارسی", "کتاب برای مطالعه"]:
+            pg_hits = await search.keyword(s, ctx, query)
+            mem_hits = memory.keyword(query)
+            assert [h.item_id for h in pg_hits] == [h.item_id for h in mem_hits], query
+            for a, b in zip(pg_hits, mem_hits, strict=True):
+                assert a.score == pytest.approx(b.score, rel=1e-6)
+
+
+async def test_hybrid_search_and_isolation(
+    sessions: async_sessionmaker[AsyncSession], store: Store, search: PgSearch
+) -> None:
+    ctx, ids = await _seed(sessions, store, search)
+    async with transaction(sessions) as s:
+        intruder = await store.get_or_create_user(s, "telegram", 2, 2)
+    async with sessions() as s:
+        hits = await search.search(s, ctx, "وام مسکن")
+        assert hits[0].item_id == ids[0]
+        assert hits[0].match == "both"
+        assert await search.search(s, intruder, "وام مسکن") == []
+        texts = await search.chunk_texts(s, ctx, [hits[0].chunk_id])
+        assert "وام" in texts[hits[0].chunk_id]
+        assert await search.chunk_texts(s, intruder, [hits[0].chunk_id]) == {}
+
+
+async def test_tag_filter_restricts_results(
+    sessions: async_sessionmaker[AsyncSession], store: Store, search: PgSearch
+) -> None:
+    ctx, ids = await _seed(sessions, store, search)
+    async with transaction(sessions) as s:
+        await store.set_tags(s, ctx, ids[1], ["خرید"])
+    async with sessions() as s:
+        hits = await search.search(s, ctx, "برای", tag="خرید")
+        assert [h.item_id for h in hits] == [ids[1]]
+
+
+async def test_index_stores_no_plaintext_terms(
+    sessions: async_sessionmaker[AsyncSession], store: Store, search: PgSearch
+) -> None:
+    await _seed(sessions, store, search)
+    async with sessions() as s:
+        raw = await s.execute(text("SELECT text_ct FROM chunks"))
+        for (blob,) in raw:
+            assert "وام".encode() not in bytes(blob)
+        column_types = await s.execute(
+            text(
+                "SELECT data_type FROM information_schema.columns "
+                "WHERE table_name = 'chunk_terms' AND column_name = 'term'"
+            )
+        )
+        assert column_types.scalar_one() == "bigint"
+
+
+async def test_reindex_rebuilds_chunks(
+    sessions: async_sessionmaker[AsyncSession], store: Store, search: PgSearch
+) -> None:
+    ctx, _ = await _seed(sessions, store, search)
+    async with transaction(sessions) as s:
+        assert await search.reindex_user(s, ctx) == len(DOCS)
+    async with sessions() as s:
+        assert (await search.keyword(s, ctx, "قسط"))[0].item_id

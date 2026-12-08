@@ -1,0 +1,82 @@
+"""In-memory reference implementation of the search engine.
+
+Same tokenizer, chunking, BM25 and RRF as the Postgres backend; used by the
+evaluation harness (fast, hermetic) and as an oracle in integration tests.
+"""
+
+from __future__ import annotations
+
+import math
+from collections import Counter, defaultdict
+from dataclasses import dataclass, field
+
+from ganjeh_core.providers.embeddings import EmbeddingProvider
+from ganjeh_core.search.chunking import chunk_text
+from ganjeh_core.search.scoring import ChunkHit, SearchHit, bm25_term, idf, rrf_fuse
+from ganjeh_core.text import query_terms, term_frequencies
+
+
+@dataclass
+class _Chunk:
+    chunk_id: int
+    item_id: int
+    text: str
+    terms: Counter[str]
+    length: int
+    vector: list[float] | None = None
+
+
+@dataclass
+class MemoryIndex:
+    embedder: EmbeddingProvider | None = None
+    chunks: list[_Chunk] = field(default_factory=list)
+    _postings: dict[str, list[int]] = field(default_factory=lambda: defaultdict(list))
+
+    def add(self, item_id: int, text: str) -> None:
+        pieces = chunk_text(text) or [text]
+        vectors = self.embedder.embed_documents(pieces) if self.embedder else [None] * len(pieces)
+        for piece, vector in zip(pieces, vectors, strict=True):
+            terms = term_frequencies(piece)
+            chunk = _Chunk(len(self.chunks), item_id, piece, terms, sum(terms.values()), vector)
+            self.chunks.append(chunk)
+            for term in terms:
+                self._postings[term].append(chunk.chunk_id)
+
+    def keyword(self, query: str, limit: int = 50) -> list[ChunkHit]:
+        if not self.chunks:
+            return []
+        n = len(self.chunks)
+        avg = sum(c.length for c in self.chunks) / n
+        scores: dict[int, float] = defaultdict(float)
+        for term in query_terms(query):
+            postings = self._postings.get(term, [])
+            if not postings:
+                continue
+            term_idf = idf(n, len(postings))
+            for chunk_id in postings:
+                chunk = self.chunks[chunk_id]
+                scores[chunk_id] += bm25_term(chunk.terms[term], chunk.length, avg, term_idf)
+        ranked = sorted(scores, key=lambda cid: (-scores[cid], cid))[:limit]
+        return [ChunkHit(cid, self.chunks[cid].item_id, scores[cid]) for cid in ranked]
+
+    def vector(self, query: str, limit: int = 50) -> list[ChunkHit]:
+        if self.embedder is None or not self.chunks:
+            return []
+        q = self.embedder.embed_query(query)
+        scored = [
+            (_cosine(q, chunk.vector), chunk) for chunk in self.chunks if chunk.vector is not None
+        ]
+        scored.sort(key=lambda pair: (-pair[0], pair[1].chunk_id))
+        return [ChunkHit(c.chunk_id, c.item_id, s) for s, c in scored[:limit]]
+
+    def search(self, query: str, limit: int = 10, mode: str = "hybrid") -> list[SearchHit]:
+        keyword = self.keyword(query) if mode in ("hybrid", "keyword") else []
+        vector = self.vector(query) if mode in ("hybrid", "vector") else []
+        return rrf_fuse(keyword, vector, limit=limit)
+
+
+def _cosine(a: list[float], b: list[float]) -> float:
+    dot = sum(x * y for x, y in zip(a, b, strict=True))
+    na = math.sqrt(sum(x * x for x in a))
+    nb = math.sqrt(sum(y * y for y in b))
+    return dot / (na * nb) if na and nb else 0.0
