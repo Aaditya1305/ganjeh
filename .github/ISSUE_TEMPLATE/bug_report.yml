@@ -1,0 +1,36 @@
+name: Bug report / گزارش باگ
+description: Something does not work as documented
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Never paste bot tokens, your master key or real bank SMS. Use `bank-sms-ir anonymize` for SMS samples.
+        هرگز توکن، کلید یا پیامک بانکی واقعی نفرستید.
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Messenger
+      options: [Telegram, Bale, Both, Not messenger-related]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+  - type: input
+    id: version
+    attributes:
+      label: Version / image tag
+      placeholder: v0.1.0
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs (redacted)
+      render: text

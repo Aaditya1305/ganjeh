@@ -1,0 +1,19 @@
+name: Feature request / پیشنهاد قابلیت
+description: An idea for Ganjeh
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve? / چه مشکلی را حل می‌کند؟
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+  - type: textarea
+    id: privacy
+    attributes:
+      label: Privacy impact
+      description: Does it send user content anywhere new, or store something new?
