@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ganjeh-bot"
+version = "0.1.0"
+description = "Messenger adapters (Telegram, Bale): updates in, replies out"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "Abolfazl Ranjbaran" }]
+dependencies = [
+    "ganjeh-core",
+    "fastapi>=0.115",
+    "httpx>=0.28",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ganjeh_bot"]
+
+[project.scripts]
+ganjeh-bot = "ganjeh_bot.cli:main"
+
+[tool.uv.sources]
+ganjeh-core = { workspace = true }

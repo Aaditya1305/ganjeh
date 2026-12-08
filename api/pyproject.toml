@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ganjeh-api"
+version = "0.1.0"
+description = "HTTP entrypoint: webhooks and health checks"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "Abolfazl Ranjbaran" }]
+dependencies = [
+    "ganjeh-core",
+    "ganjeh-bot",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ganjeh_api"]
+
+[project.scripts]
+ganjeh-api = "ganjeh_api.cli:main"
+
+[tool.uv.sources]
+ganjeh-core = { workspace = true }
+ganjeh-bot = { workspace = true }

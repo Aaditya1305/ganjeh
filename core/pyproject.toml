@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ganjeh-core"
+version = "0.1.0"
+description = "Shared domain logic: Persian text, crypto, storage, search, providers"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "Abolfazl Ranjbaran" }]
+dependencies = [
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+    "sqlalchemy[asyncio]>=2.0.36",
+    "asyncpg>=0.30",
+    "pgvector>=0.3.6",
+    "alembic>=1.14",
+    "cryptography>=44",
+    "httpx>=0.28",
+    "redis>=5.2",
+    "trafilatura>=2.0",
+    "pypdf>=5.1",
+    "bank-sms-ir",
+    "tzdata>=2024.2",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ganjeh_core"]
+
+[project.optional-dependencies]
+local-embeddings = ["fastembed>=0.5"]
+
+[tool.uv.sources]
+bank-sms-ir = { git = "https://github.com/Abolfazlrwm/bank-sms-ir", tag = "v0.1.0", subdirectory = "python" }

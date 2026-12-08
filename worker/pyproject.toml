@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ganjeh-worker"
+version = "0.1.0"
+description = "Background worker: processing, indexing, answering, reminders"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "Abolfazl Ranjbaran" }]
+dependencies = [
+    "ganjeh-core",
+    "ganjeh-bot",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ganjeh_worker"]
+
+[project.scripts]
+ganjeh-worker = "ganjeh_worker.cli:main"
+
+[tool.uv.sources]
+ganjeh-core = { workspace = true }
+ganjeh-bot = { workspace = true }

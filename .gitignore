@@ -1,0 +1,33 @@
+# secrets — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# local data / models / reports
+data/
+.cache/
+eval/results/*.local.json
+.persianeval_cache/
+refs/
+
+# editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

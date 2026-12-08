@@ -1,0 +1,89 @@
+[project]
+name = "ganjeh-workspace"
+version = "0.1.0"
+description = "Ganjeh (گنجه): a Persian-first second brain for Telegram and Bale — monorepo root"
+requires-python = ">=3.12"
+dependencies = [
+    "ganjeh-core",
+    "ganjeh-bot",
+    "ganjeh-worker",
+    "ganjeh-api",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "pytest-cov>=6.0",
+    "respx>=0.22",
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "pre-commit>=4.0",
+]
+eval = [
+    "persianeval>=0.13",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["core", "bot", "worker", "api"]
+
+[tool.uv.sources]
+ganjeh-core = { workspace = true }
+ganjeh-bot = { workspace = true }
+ganjeh-worker = { workspace = true }
+ganjeh-api = { workspace = true }
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["refs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF", "ASYNC", "S", "PT", "RET", "C4", "PL"]
+ignore = [
+    "RUF001", "RUF002", "RUF003",  # Persian text legitimately contains "ambiguous" Unicode letters
+    "PLR0913", "PLR2004", "PLR0911", "PLR0912",
+    "S101",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "PLR", "PLC0415"]
+"eval/**" = ["S", "PLR", "T20"]
+"**/migrations/**" = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["ganjeh_core", "ganjeh_bot", "ganjeh_worker", "ganjeh_api"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unreachable = true
+mypy_path = ["core/src", "bot/src", "worker/src", "api/src"]
+packages = ["ganjeh_core", "ganjeh_bot", "ganjeh_worker", "ganjeh_api"]
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["pgvector.*", "trafilatura.*", "fastembed.*", "bank_sms_ir.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+addopts = "-ra --strict-markers"
+markers = [
+    "integration: needs a real PostgreSQL (pgvector) and Redis (GANJEH_TEST_DATABASE_URL / GANJEH_TEST_REDIS_URL)",
+    "contract: platform adapter contract tests (Telegram and Bale)",
+]
+
+[tool.coverage.run]
+source = ["ganjeh_core", "ganjeh_bot", "ganjeh_worker", "ganjeh_api"]
+branch = true
+
+[tool.coverage.report]
+skip_empty = true
+exclude_also = ["if TYPE_CHECKING:", "raise NotImplementedError", "@overload"]
