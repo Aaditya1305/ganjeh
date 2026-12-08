@@ -93,7 +93,10 @@ markers = [
 [tool.coverage.run]
 source = ["ganjeh_core", "ganjeh_bot", "ganjeh_worker", "ganjeh_api"]
 branch = true
+# CLIs and Alembic scripts are exercised by the Docker smoke test in CI, not by pytest
+omit = ["*/cli.py", "*/migrations/*"]
 
 [tool.coverage.report]
 skip_empty = true
+fail_under = 85
 exclude_also = ["if TYPE_CHECKING:", "raise NotImplementedError", "@overload"]
