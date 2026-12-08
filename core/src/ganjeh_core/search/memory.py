@@ -29,6 +29,7 @@ class _Chunk:
 @dataclass
 class MemoryIndex:
     embedder: EmbeddingProvider | None = None
+    vector_weight: float = 1.0
     chunks: list[_Chunk] = field(default_factory=list)
     _postings: dict[str, list[int]] = field(default_factory=lambda: defaultdict(list))
 
@@ -72,7 +73,7 @@ class MemoryIndex:
     def search(self, query: str, limit: int = 10, mode: str = "hybrid") -> list[SearchHit]:
         keyword = self.keyword(query) if mode in ("hybrid", "keyword") else []
         vector = self.vector(query) if mode in ("hybrid", "vector") else []
-        return rrf_fuse(keyword, vector, limit=limit)
+        return rrf_fuse(keyword, vector, limit=limit, vector_weight=self.vector_weight)
 
 
 def _cosine(a: list[float], b: list[float]) -> float:

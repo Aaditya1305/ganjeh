@@ -50,7 +50,7 @@ class WorkerContext:
             redis=redis,
             queue=JobQueue(redis, master_bytes),
             store=Store(MasterKey(master_bytes)),
-            search=PgSearch(embedder),
+            search=PgSearch(embedder, settings.hybrid_vector_weight),
             limiter=RateLimiter(redis),
             adapters=build_adapters(settings),
             llm=build_llm(settings),

@@ -118,3 +118,13 @@ def test_setup_logging_silences_httpx() -> None:
     setup_logging("DEBUG")
     assert logging.getLogger("httpx").level == logging.WARNING
     setup_logging("INFO")
+
+
+def test_weighted_rrf_prefers_the_heavier_signal() -> None:
+    from ganjeh_core.search.scoring import ChunkHit, rrf_fuse
+
+    keyword = [ChunkHit(1, 10, 5.0), ChunkHit(2, 20, 4.0)]
+    vector = [ChunkHit(2, 20, 0.9), ChunkHit(1, 10, 0.8)]
+    assert rrf_fuse(keyword, vector, limit=2)[0].item_id == 10  # tie -> lower id
+    assert rrf_fuse(keyword, vector, limit=2, vector_weight=3)[0].item_id == 20
+    assert rrf_fuse(keyword, vector, limit=2, vector_weight=0.3)[0].item_id == 10

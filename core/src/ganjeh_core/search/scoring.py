@@ -55,15 +55,20 @@ def collapse_to_items(hits: Iterable[ChunkHit]) -> list[ChunkHit]:
 
 
 def rrf_fuse(
-    keyword: Sequence[ChunkHit], vector: Sequence[ChunkHit], *, limit: int, k: int = RRF_K
+    keyword: Sequence[ChunkHit],
+    vector: Sequence[ChunkHit],
+    *,
+    limit: int,
+    k: int = RRF_K,
+    vector_weight: float = 1.0,
 ) -> list[SearchHit]:
-    """Fuse two chunk rankings at item level."""
+    """Fuse two chunk rankings at item level (weighted RRF; keyword weight is 1)."""
     weights: dict[int, float] = defaultdict(float)
     best_chunk: dict[int, int] = {}
     signals: dict[int, set[str]] = defaultdict(set)
-    for name, ranking in (("keyword", keyword), ("vector", vector)):
+    for name, ranking, weight in (("keyword", keyword, 1.0), ("vector", vector, vector_weight)):
         for rank, hit in enumerate(collapse_to_items(ranking), start=1):
-            weights[hit.item_id] += 1.0 / (k + rank)
+            weights[hit.item_id] += weight / (k + rank)
             signals[hit.item_id].add(name)
             best_chunk.setdefault(hit.item_id, hit.chunk_id)
     order = sorted(weights, key=lambda item: (-weights[item], item))[:limit]

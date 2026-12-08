@@ -39,6 +39,8 @@ class Settings(BaseSettings):
     embedding_base_url: str | None = None
     embedding_api_key: SecretStr | None = None
     embedding_cache_dir: str | None = None
+    # weight of the vector ranking in Reciprocal Rank Fusion (keyword = 1); see eval/README.md
+    hybrid_vector_weight: float = 5.0  # chosen on the dev split for multilingual-e5-small
 
     # optional LLM for /ask, summaries and tags: any OpenAI-compatible endpoint
     # (Ollama, vLLM, llama.cpp, OpenRouter, ...) or none

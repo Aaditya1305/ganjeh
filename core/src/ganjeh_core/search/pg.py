@@ -62,8 +62,9 @@ _BM25_SQL = text(
 
 
 class PgSearch:
-    def __init__(self, embedder: EmbeddingProvider | None) -> None:
+    def __init__(self, embedder: EmbeddingProvider | None, vector_weight: float = 1.0) -> None:
         self.embedder = embedder
+        self.vector_weight = vector_weight
 
     async def index_item(
         self, session: AsyncSession, ctx: UserContext, item_id: int, content: str
@@ -177,7 +178,7 @@ class PgSearch:
             keyword = await self.keyword(session, ctx, query, tag=tag)
         if mode in ("hybrid", "vector"):
             vector = await self.vector(session, ctx, query, tag=tag)
-        return rrf_fuse(keyword, vector, limit=limit)
+        return rrf_fuse(keyword, vector, limit=limit, vector_weight=self.vector_weight)
 
     async def chunk_texts(
         self, session: AsyncSession, ctx: UserContext, chunk_ids: list[int]
