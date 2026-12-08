@@ -1,0 +1,336 @@
+{"id": "q-001-keyword", "prompt": "رمز وای فای کافه لمیز", "expected": "item-001", "metadata": {"variant": "keyword", "kind": "text"}}
+{"id": "q-001-paraphrase", "prompt": "پسورد اینترنت کافه‌ای که چهارباغ رفتیم", "expected": "item-001", "metadata": {"variant": "paraphrase", "kind": "text"}}
+{"id": "q-001-spelling", "prompt": "رمز واي فاي كافه لميز", "expected": "item-001", "metadata": {"variant": "spelling", "kind": "text"}}
+{"id": "q-002-keyword", "prompt": "رمز وای فای خونه مامان بزرگ", "expected": "item-002", "metadata": {"variant": "keyword", "kind": "text"}}
+{"id": "q-002-paraphrase", "prompt": "پسورد مودم منزل مادربزرگ", "expected": "item-002", "metadata": {"variant": "paraphrase", "kind": "text"}}
+{"id": "q-002-spelling", "prompt": "رمز واي فاي خونه مامان بزرگ", "expected": "item-002", "metadata": {"variant": "spelling", "kind": "text"}}
+{"id": "q-003-keyword", "prompt": "کد اشتراک قبض برق", "expected": "item-003", "metadata": {"variant": "keyword", "kind": "text"}}
+{"id": "q-003-paraphrase", "prompt": "شماره‌ی اشتراک برای پرداخت هزینه‌ی برق خانه", "expected": "item-003", "metadata": {"variant": "paraphrase", "kind": "text"}}
+{"id": "q-003-spelling", "prompt": "كد اشتراك قبض برق", "expected": "item-003", "metadata": {"variant": "spelling", "kind": "text"}}
+{"id": "q-004-keyword", "prompt": "شماره شبا علی", "expected": "item-004", "metadata": {"variant": "keyword", "kind": "text"}}
+{"id": "q-004-paraphrase", "prompt": "حساب علی که باید پول بلیط کنسرت رو بهش برگردونم", "expected": "item-004", "metadata": {"variant": "paraphrase", "kind": "text"}}
+{"id": "q-004-spelling", "prompt": "شماره شبا علي", "expected": "item-004", "metadata": {"variant": "spelling", "kind": "text"}}
+{"id": "q-005-keyword", "prompt": "آدرس مطب دندانپزشک", "expected": "item-005", "metadata": {"variant": "keyword", "kind": "text"}}
+{"id": "q-005-paraphrase", "prompt": "دکتر دندون کجاست", "expected": "item-005", "metadata": {"variant": "paraphrase", "kind": "text"}}
+{"id": "q-005-spelling", "prompt": "آدرس مطب دندانپزشك", "expected": "item-005", "metadata": {"variant": "spelling", "kind": "text"}}
+{"id": "q-006-keyword", "prompt": "نوبت چشم پزشکی دکتر احمدی", "expected": "item-006", "metadata": {"variant": "keyword", "kind": "text"}}
+{"id": "q-006-paraphrase", "prompt": "کی وقت معاینه‌ی چشم دارم", "expected": "item-006", "metadata": {"variant": "paraphrase", "kind": "text"}}
+{"id": "q-006-spelling", "prompt": "نوبت چشم پزشكي دكتر احمدي", "expected": "item-006", "metadata": {"variant": "spelling", "kind": "text"}}
+{"id": "q-007-keyword", "prompt": "داروهای بابا", "expected": "item-007", "metadata": {"variant": "keyword", "kind": "text"}}
+{"id": "q-007-paraphrase", "prompt": "قرص‌هایی که پدرم هر روز مصرف میکنه", "expected": "item-007", "metadata": {"variant": "paraphrase", "kind": "text"}}
+{"id": "q-007-spelling", "prompt": "داروهاي بابا", "expected": "item-007", "metadata": {"variant": "spelling", "kind": "text"}}
+{"id": "q-008-keyword", "prompt": "دستور پخت قورمه سبزی", "expected": "item-008", "metadata": {"variant": "keyword", "kind": "text"}}
+{"id": "q-008-paraphrase", "prompt": "غذای ایرانی با سبزی و لوبیا قرمز و لیمو عمانی چطوری درست میشه", "expected": "item-008", "metadata": {"variant": "paraphrase", "kind": "text"}}
+{"id": "q-008-spelling", "prompt": "دستور پخت قورمه سبزي", "expected": "item-008", "metadata": {"variant": "spelling", "kind": "text"}}
+{"id": "q-009-keyword", "prompt": "کیک شکلاتی بدون فر", "expected": "item-009", "metadata": {"variant": "keyword", "kind": "text"}}
+{"id": "q-009-paraphrase", "prompt": "دسر کاکائویی که توی قابلمه پخته میشه", "expected": "item-009", "metadata": {"variant": "paraphrase", "kind": "text"}}
+{"id": "q-009-spelling", "prompt": "كيك شكلاتي بدون فر", "expected": "item-009", "metadata": {"variant": "spelling", "kind": "text"}}
+{"id": "q-010-keyword", "prompt": "ماکارونی سس سفید", "expected": "item-010", "metadata": {"variant": "keyword", "kind": "text"}}
+{"id": "q-010-paraphrase", "prompt": "پاستا با سس خامه‌ای و قارچ", "expected": "item-010", "metadata": {"variant": "paraphrase", "kind": "text"}}
+{"id": "q-010-spelling", "prompt": "ماكاروني سس سفيد", "expected": "item-010", "metadata": {"variant": "spelling", "kind": "text"}}
+{"id": "q-011-keyword", "prompt": "لیست خرید هفته", "expected": "item-011", "metadata": {"variant": "keyword", "kind": "text"}}
+{"id": "q-011-paraphrase", "prompt": "چیزهایی که باید از سوپرمارکت بگیرم", "expected": "item-011", "metadata": {"variant": "paraphrase", "kind": "text"}}
+{"id": "q-011-spelling", "prompt": "ليست خريد هفته", "expected": "item-011", "metadata": {"variant": "spelling", "kind": "text"}}
+{"id": "q-012-keyword", "prompt": "خرید عید نوروز", "expected": "item-012", "metadata": {"variant": "keyword", "kind": "text"}}
+{"id": "q-012-paraphrase", "prompt": "چیزهایی که برای سفره هفت سین و سال نو لازمه", "expected": "item-012", "metadata": {"variant": "paraphrase", "kind": "text"}}
+{"id": "q-012-spelling", "prompt": "خريد عيد نوروز", "expected": "item-012", "metadata": {"variant": "spelling", "kind": "text"}}
+{"id": "q-013-keyword", "prompt": "ایده استارتاپ نوبت دهی آرایشگاه", "expected": "item-013", "metadata": {"variant": "keyword", "kind": "text"}}
+{"id": "q-013-paraphrase", "prompt": "طرح کسب‌وکار رزرو وقت سالن زیبایی", "expected": "item-013", "metadata": {"variant": "paraphrase", "kind": "text"}}
+{"id": "q-013-spelling", "prompt": "ايده استارتاپ نوبت دهي آرايشگاه", "expected": "item-013", "metadata": {"variant": "spelling", "kind": "text"}}
+{"id": "q-014-keyword", "prompt": "ربات قیمت طلا و دلار", "expected": "item-014", "metadata": {"variant": "keyword", "kind": "text"}}
+{"id": "q-014-paraphrase", "prompt": "برنامه‌ای که نرخ ارز و سکه رو صبح‌ها اطلاع بده", "expected": "item-014", "metadata": {"variant": "paraphrase", "kind": "text"}}
+{"id": "q-014-spelling", "prompt": "ربات قيمت طلا و دلار", "expected": "item-014", "metadata": {"variant": "spelling", "kind": "text"}}
+{"id": "q-015-keyword", "prompt": "کادو تولد سارا", "expected": "item-015", "metadata": {"variant": "keyword", "kind": "text"}}
+{"id": "q-015-paraphrase", "prompt": "هدیه‌ای که برای جشن تولد سارا می‌خواستم بخرم", "expected": "item-015", "metadata": {"variant": "paraphrase", "kind": "text"}}
+{"id": "q-015-spelling", "prompt": "كادو تولد سارا", "expected": "item-015", "metadata": {"variant": "spelling", "kind": "text"}}
+{"id": "q-016-keyword", "prompt": "شعر سهراب چشم ها را باید شست", "expected": "item-016", "metadata": {"variant": "keyword", "kind": "text"}}
+{"id": "q-016-paraphrase", "prompt": "بیت معروف درباره‌ی دیدن متفاوت دنیا", "expected": "item-016", "metadata": {"variant": "paraphrase", "kind": "text"}}
+{"id": "q-016-spelling", "prompt": "شعر سهراب چشم ها را بايد شست", "expected": "item-016", "metadata": {"variant": "spelling", "kind": "text"}}
+{"id": "q-017-keyword", "prompt": "نقل قول موفقیت تلاش کوچک", "expected": "item-017", "metadata": {"variant": "keyword", "kind": "text"}}
+{"id": "q-017-paraphrase", "prompt": "جمله‌ی انگیزشی درباره‌ی تکرار روزانه‌ی کارهای کوچیک", "expected": "item-017", "metadata": {"variant": "paraphrase", "kind": "text"}}
+{"id": "q-017-spelling", "prompt": "نقل قول موفقيت تلاش كوچك", "expected": "item-017", "metadata": {"variant": "spelling", "kind": "text"}}
+{"id": "q-018-keyword", "prompt": "تمدید گواهینامه رانندگی", "expected": "item-018", "metadata": {"variant": "keyword", "kind": "text"}}
+{"id": "q-018-paraphrase", "prompt": "کارهای اداری برای عوض کردن مدرک رانندگی که منقضی شده", "expected": "item-018", "metadata": {"variant": "paraphrase", "kind": "text"}}
+{"id": "q-018-spelling", "prompt": "تمديد گواهينامه رانندگي", "expected": "item-018", "metadata": {"variant": "spelling", "kind": "text"}}
+{"id": "q-019-keyword", "prompt": "پلاک ماشین پژو ۲۰۷", "expected": "item-019", "metadata": {"variant": "keyword", "kind": "text"}}
+{"id": "q-019-paraphrase", "prompt": "مشخصات خودروی سفید جدیدم", "expected": "item-019", "metadata": {"variant": "paraphrase", "kind": "text"}}
+{"id": "q-019-spelling", "prompt": "پلاك ماشين پژو 207", "expected": "item-019", "metadata": {"variant": "spelling", "kind": "text"}}
+{"id": "q-020-keyword", "prompt": "سایز لباس و کفش بچه ها", "expected": "item-020", "metadata": {"variant": "keyword", "kind": "text"}}
+{"id": "q-020-paraphrase", "prompt": "اندازه‌ی پوشاک پسر و دخترم", "expected": "item-020", "metadata": {"variant": "paraphrase", "kind": "text"}}
+{"id": "q-020-spelling", "prompt": "سايز لباس و كفش بچه ها", "expected": "item-020", "metadata": {"variant": "spelling", "kind": "text"}}
+{"id": "q-021-keyword", "prompt": "رمز سامانه گلستان", "expected": "item-021", "metadata": {"variant": "keyword", "kind": "text"}}
+{"id": "q-021-paraphrase", "prompt": "نام کاربری پرتال آموزشی دانشگاه", "expected": "item-021", "metadata": {"variant": "paraphrase", "kind": "text"}}
+{"id": "q-021-spelling", "prompt": "رمز سامانه گلستان", "expected": "item-021", "metadata": {"variant": "spelling", "kind": "text"}}
+{"id": "q-022-keyword", "prompt": "نکات مصاحبه کاری", "expected": "item-022", "metadata": {"variant": "keyword", "kind": "text"}}
+{"id": "q-022-paraphrase", "prompt": "توصیه‌هایی برای جلسه‌ی استخدام", "expected": "item-022", "metadata": {"variant": "paraphrase", "kind": "text"}}
+{"id": "q-022-spelling", "prompt": "نكات مصاحبه كاري", "expected": "item-022", "metadata": {"variant": "spelling", "kind": "text"}}
+{"id": "q-023-keyword", "prompt": "جلسه تیم بک اند دیتابیس", "expected": "item-023", "metadata": {"variant": "keyword", "kind": "text"}}
+{"id": "q-023-paraphrase", "prompt": "توافق درباره‌ی عوض کردن پایگاه داده‌ی پروژه", "expected": "item-023", "metadata": {"variant": "paraphrase", "kind": "text"}}
+{"id": "q-023-spelling", "prompt": "جلسه تيم بك اند ديتابيس", "expected": "item-023", "metadata": {"variant": "spelling", "kind": "text"}}
+{"id": "q-024-keyword", "prompt": "کارهای امروز فاکتور مشتری", "expected": "item-024", "metadata": {"variant": "keyword", "kind": "text"}}
+{"id": "q-024-paraphrase", "prompt": "تسک‌های روزانه‌ی کاری", "expected": "item-024", "metadata": {"variant": "paraphrase", "kind": "text"}}
+{"id": "q-024-spelling", "prompt": "كارهاي امروز فاكتور مشتري", "expected": "item-024", "metadata": {"variant": "spelling", "kind": "text"}}
+{"id": "q-025-keyword", "prompt": "تمدید دامنه ir", "expected": "item-025", "metadata": {"variant": "keyword", "kind": "text"}}
+{"id": "q-025-paraphrase", "prompt": "کی مهلت ثبت آدرس سایت تموم میشه", "expected": "item-025", "metadata": {"variant": "paraphrase", "kind": "text"}}
+{"id": "q-025-spelling", "prompt": "تمديد دامنه ir", "expected": "item-025", "metadata": {"variant": "spelling", "kind": "text"}}
+{"id": "q-026-keyword", "prompt": "تنظیمات امنیتی سرور ssh", "expected": "item-026", "metadata": {"variant": "keyword", "kind": "text"}}
+{"id": "q-026-paraphrase", "prompt": "کانفیگ امن کردن ماشین لینوکسی", "expected": "item-026", "metadata": {"variant": "paraphrase", "kind": "text"}}
+{"id": "q-026-spelling", "prompt": "تنظيمات امنيتي سرور ssh", "expected": "item-026", "metadata": {"variant": "spelling", "kind": "text"}}
+{"id": "q-027-keyword", "prompt": "پاک کردن ایمیج داکر", "expected": "item-027", "metadata": {"variant": "keyword", "kind": "text"}}
+{"id": "q-027-paraphrase", "prompt": "آزاد کردن فضای دیسک از کانتینرهای قدیمی", "expected": "item-027", "metadata": {"variant": "paraphrase", "kind": "text"}}
+{"id": "q-027-spelling", "prompt": "پاك كردن ايميج داكر", "expected": "item-027", "metadata": {"variant": "spelling", "kind": "text"}}
+{"id": "q-028-keyword", "prompt": "برگرداندن آخرین کامیت گیت", "expected": "item-028", "metadata": {"variant": "keyword", "kind": "text"}}
+{"id": "q-028-paraphrase", "prompt": "چطور commit اشتباه رو undo کنم", "expected": "item-028", "metadata": {"variant": "paraphrase", "kind": "text"}}
+{"id": "q-028-spelling", "prompt": "برگرداندن آخرين كاميت گيت", "expected": "item-028", "metadata": {"variant": "spelling", "kind": "text"}}
+{"id": "q-029-keyword", "prompt": "خواندن فایل بزرگ csv پانداس", "expected": "item-029", "metadata": {"variant": "keyword", "kind": "text"}}
+{"id": "q-029-paraphrase", "prompt": "مصرف حافظه موقع لود دیتای حجیم", "expected": "item-029", "metadata": {"variant": "paraphrase", "kind": "text"}}
+{"id": "q-029-spelling", "prompt": "خواندن فايل بزرگ csv پانداس", "expected": "item-029", "metadata": {"variant": "spelling", "kind": "text"}}
+{"id": "q-030-keyword", "prompt": "کتاب هایی که باید بخوانم", "expected": "item-030", "metadata": {"variant": "keyword", "kind": "text"}}
+{"id": "q-030-paraphrase", "prompt": "لیست مطالعه", "expected": "item-030", "metadata": {"variant": "paraphrase", "kind": "text"}}
+{"id": "q-030-spelling", "prompt": "كتاب هايي كه بايد بخوانم", "expected": "item-030", "metadata": {"variant": "spelling", "kind": "text"}}
+{"id": "q-031-keyword", "prompt": "فیلم های پیشنهادی", "expected": "item-031", "metadata": {"variant": "keyword", "kind": "text"}}
+{"id": "q-031-paraphrase", "prompt": "سینمایی‌هایی که دوستم گفت ببینم", "expected": "item-031", "metadata": {"variant": "paraphrase", "kind": "text"}}
+{"id": "q-031-spelling", "prompt": "فيلم هاي پيشنهادي", "expected": "item-031", "metadata": {"variant": "spelling", "kind": "text"}}
+{"id": "q-032-keyword", "prompt": "برنامه تمرین باشگاه", "expected": "item-032", "metadata": {"variant": "keyword", "kind": "text"}}
+{"id": "q-032-paraphrase", "prompt": "روتین بدنسازی هفتگی", "expected": "item-032", "metadata": {"variant": "paraphrase", "kind": "text"}}
+{"id": "q-032-spelling", "prompt": "برنامه تمرين باشگاه", "expected": "item-032", "metadata": {"variant": "spelling", "kind": "text"}}
+{"id": "q-033-keyword", "prompt": "رژیم غذایی دکتر تغذیه", "expected": "item-033", "metadata": {"variant": "keyword", "kind": "text"}}
+{"id": "q-033-paraphrase", "prompt": "برنامه‌ی کاهش وزن", "expected": "item-033", "metadata": {"variant": "paraphrase", "kind": "text"}}
+{"id": "q-033-spelling", "prompt": "رژيم غذايي دكتر تغذيه", "expected": "item-033", "metadata": {"variant": "spelling", "kind": "text"}}
+{"id": "q-034-keyword", "prompt": "اجاره خانه ودیعه", "expected": "item-034", "metadata": {"variant": "keyword", "kind": "text"}}
+{"id": "q-034-paraphrase", "prompt": "مبلغ رهن و کرایه‌ی آپارتمان", "expected": "item-034", "metadata": {"variant": "paraphrase", "kind": "text"}}
+{"id": "q-034-spelling", "prompt": "اجاره خانه وديعه", "expected": "item-034", "metadata": {"variant": "spelling", "kind": "text"}}
+{"id": "q-035-keyword", "prompt": "شماره لوله کش", "expected": "item-035", "metadata": {"variant": "keyword", "kind": "text"}}
+{"id": "q-035-paraphrase", "prompt": "کسی که شیر آب چکه‌کن رو تعمیر میکنه", "expected": "item-035", "metadata": {"variant": "paraphrase", "kind": "text"}}
+{"id": "q-035-spelling", "prompt": "شماره لوله كش", "expected": "item-035", "metadata": {"variant": "spelling", "kind": "text"}}
+{"id": "q-036-keyword", "prompt": "مهاجرت کاری آلمان ویزا", "expected": "item-036", "metadata": {"variant": "keyword", "kind": "link"}}
+{"id": "q-036-paraphrase", "prompt": "شرایط گرفتن بلوکارت اروپا برای برنامه‌نویس‌ها", "expected": "item-036", "metadata": {"variant": "paraphrase", "kind": "link"}}
+{"id": "q-036-spelling", "prompt": "مهاجرت كاري آلمان ويزا", "expected": "item-036", "metadata": {"variant": "spelling", "kind": "link"}}
+{"id": "q-037-keyword", "prompt": "آموزش داکر مبتدی", "expected": "item-037", "metadata": {"variant": "keyword", "kind": "link"}}
+{"id": "q-037-paraphrase", "prompt": "مقاله‌ی شروع کار با کانتینرسازی", "expected": "item-037", "metadata": {"variant": "paraphrase", "kind": "link"}}
+{"id": "q-037-spelling", "prompt": "آموزش داكر مبتدي", "expected": "item-037", "metadata": {"variant": "spelling", "kind": "link"}}
+{"id": "q-038-keyword", "prompt": "نکته برای خواب بهتر", "expected": "item-038", "metadata": {"variant": "keyword", "kind": "link"}}
+{"id": "q-038-paraphrase", "prompt": "چطور بی‌خوابی رو درمان کنم", "expected": "item-038", "metadata": {"variant": "paraphrase", "kind": "link"}}
+{"id": "q-038-spelling", "prompt": "نكته براي خواب بهتر", "expected": "item-038", "metadata": {"variant": "spelling", "kind": "link"}}
+{"id": "q-039-keyword", "prompt": "مقایسه بیمه تکمیلی", "expected": "item-039", "metadata": {"variant": "keyword", "kind": "link"}}
+{"id": "q-039-paraphrase", "prompt": "کدوم شرکت بیمه درمان بهتره", "expected": "item-039", "metadata": {"variant": "paraphrase", "kind": "link"}}
+{"id": "q-039-spelling", "prompt": "مقايسه بيمه تكميلي", "expected": "item-039", "metadata": {"variant": "spelling", "kind": "link"}}
+{"id": "q-040-keyword", "prompt": "آموزش یادگیری ماشین پایتون رگرسیون", "expected": "item-040", "metadata": {"variant": "keyword", "kind": "link"}}
+{"id": "q-040-paraphrase", "prompt": "درس ماشین لرنینگ با sklearn", "expected": "item-040", "metadata": {"variant": "paraphrase", "kind": "link"}}
+{"id": "q-040-spelling", "prompt": "آموزش يادگيري ماشين پايتون رگرسيون", "expected": "item-040", "metadata": {"variant": "spelling", "kind": "link"}}
+{"id": "q-041-keyword", "prompt": "تاریخچه تخت جمشید", "expected": "item-041", "metadata": {"variant": "keyword", "kind": "link"}}
+{"id": "q-041-paraphrase", "prompt": "مقاله درباره‌ی کاخ‌های هخامنشی در شیراز", "expected": "item-041", "metadata": {"variant": "paraphrase", "kind": "link"}}
+{"id": "q-041-spelling", "prompt": "تاريخچه تخت جمشيد", "expected": "item-041", "metadata": {"variant": "spelling", "kind": "link"}}
+{"id": "q-042-keyword", "prompt": "سفر به کیش بهترین زمان", "expected": "item-042", "metadata": {"variant": "keyword", "kind": "link"}}
+{"id": "q-042-paraphrase", "prompt": "کی بریم جزیره که هوا گرم نباشه", "expected": "item-042", "metadata": {"variant": "paraphrase", "kind": "link"}}
+{"id": "q-042-spelling", "prompt": "سفر به كيش بهترين زمان", "expected": "item-042", "metadata": {"variant": "spelling", "kind": "link"}}
+{"id": "q-043-keyword", "prompt": "صندوق درآمد ثابت سرمایه گذاری", "expected": "item-043", "metadata": {"variant": "keyword", "kind": "link"}}
+{"id": "q-043-paraphrase", "prompt": "جایی امن برای پس‌انداز پول با سود روزانه", "expected": "item-043", "metadata": {"variant": "paraphrase", "kind": "link"}}
+{"id": "q-043-spelling", "prompt": "صندوق درآمد ثابت سرمايه گذاري", "expected": "item-043", "metadata": {"variant": "spelling", "kind": "link"}}
+{"id": "q-044-keyword", "prompt": "کتاب صوتی شازده کوچولو شاملو", "expected": "item-044", "metadata": {"variant": "keyword", "kind": "link"}}
+{"id": "q-044-paraphrase", "prompt": "داستان صوتی معروف با صدای شاعر", "expected": "item-044", "metadata": {"variant": "paraphrase", "kind": "link"}}
+{"id": "q-044-spelling", "prompt": "كتاب صوتي شازده كوچولو شاملو", "expected": "item-044", "metadata": {"variant": "spelling", "kind": "link"}}
+{"id": "q-045-keyword", "prompt": "افزونه های vs code", "expected": "item-045", "metadata": {"variant": "keyword", "kind": "link"}}
+{"id": "q-045-paraphrase", "prompt": "پلاگین‌های مفید ادیتور کد", "expected": "item-045", "metadata": {"variant": "paraphrase", "kind": "link"}}
+{"id": "q-045-spelling", "prompt": "افزونه هاي vs code", "expected": "item-045", "metadata": {"variant": "spelling", "kind": "link"}}
+{"id": "q-046-keyword", "prompt": "پخت نان بربری خانگی", "expected": "item-046", "metadata": {"variant": "keyword", "kind": "link"}}
+{"id": "q-046-paraphrase", "prompt": "درست کردن نون توی خونه با کنجد", "expected": "item-046", "metadata": {"variant": "paraphrase", "kind": "link"}}
+{"id": "q-046-spelling", "prompt": "پخت نان بربري خانگي", "expected": "item-046", "metadata": {"variant": "spelling", "kind": "link"}}
+{"id": "q-047-keyword", "prompt": "مالیات خانه خالی", "expected": "item-047", "metadata": {"variant": "keyword", "kind": "link"}}
+{"id": "q-047-paraphrase", "prompt": "قانونی که برای آپارتمان‌های بدون سکنه جریمه میذاره", "expected": "item-047", "metadata": {"variant": "paraphrase", "kind": "link"}}
+{"id": "q-047-spelling", "prompt": "ماليات خانه خالي", "expected": "item-047", "metadata": {"variant": "spelling", "kind": "link"}}
+{"id": "q-048-keyword", "prompt": "ورزش برای کمردرد", "expected": "item-048", "metadata": {"variant": "keyword", "kind": "link"}}
+{"id": "q-048-paraphrase", "prompt": "حرکات کششی برای درد پشت", "expected": "item-048", "metadata": {"variant": "paraphrase", "kind": "link"}}
+{"id": "q-048-spelling", "prompt": "ورزش براي كمردرد", "expected": "item-048", "metadata": {"variant": "spelling", "kind": "link"}}
+{"id": "q-049-keyword", "prompt": "خرید لپ تاپ برنامه نویسی", "expected": "item-049", "metadata": {"variant": "keyword", "kind": "link"}}
+{"id": "q-049-paraphrase", "prompt": "چه کامپیوتر قابل حملی برای کدنویسی بگیرم", "expected": "item-049", "metadata": {"variant": "paraphrase", "kind": "link"}}
+{"id": "q-049-spelling", "prompt": "خريد لپ تاپ برنامه نويسي", "expected": "item-049", "metadata": {"variant": "spelling", "kind": "link"}}
+{"id": "q-050-keyword", "prompt": "ترفند اکسل حسابداری", "expected": "item-050", "metadata": {"variant": "keyword", "kind": "link"}}
+{"id": "q-050-paraphrase", "prompt": "فرمول‌های صفحه گسترده برای گزارش مالی", "expected": "item-050", "metadata": {"variant": "paraphrase", "kind": "link"}}
+{"id": "q-050-spelling", "prompt": "ترفند اكسل حسابداري", "expected": "item-050", "metadata": {"variant": "spelling", "kind": "link"}}
+{"id": "q-051-keyword", "prompt": "پادکست رادیو مرز استارتاپ", "expected": "item-051", "metadata": {"variant": "keyword", "kind": "link"}}
+{"id": "q-051-paraphrase", "prompt": "برنامه‌ی صوتی درباره‌ی گرفتن سرمایه برای شرکت نوپا", "expected": "item-051", "metadata": {"variant": "paraphrase", "kind": "link"}}
+{"id": "q-051-spelling", "prompt": "پادكست راديو مرز استارتاپ", "expected": "item-051", "metadata": {"variant": "spelling", "kind": "link"}}
+{"id": "q-052-keyword", "prompt": "آموزش گیتار آکورد", "expected": "item-052", "metadata": {"variant": "keyword", "kind": "link"}}
+{"id": "q-052-paraphrase", "prompt": "یاد گرفتن ساز سیمی از صفر", "expected": "item-052", "metadata": {"variant": "paraphrase", "kind": "link"}}
+{"id": "q-052-spelling", "prompt": "آموزش گيتار آكورد", "expected": "item-052", "metadata": {"variant": "spelling", "kind": "link"}}
+{"id": "q-053-keyword", "prompt": "ثبت نام وام ازدواج", "expected": "item-053", "metadata": {"variant": "keyword", "kind": "link"}}
+{"id": "q-053-paraphrase", "prompt": "تسهیلات بانکی زوج‌های جوان", "expected": "item-053", "metadata": {"variant": "paraphrase", "kind": "link"}}
+{"id": "q-053-spelling", "prompt": "ثبت نام وام ازدواج", "expected": "item-053", "metadata": {"variant": "spelling", "kind": "link"}}
+{"id": "q-054-keyword", "prompt": "کافه های دنج اصفهان", "expected": "item-054", "metadata": {"variant": "keyword", "kind": "link"}}
+{"id": "q-054-paraphrase", "prompt": "جاهای خوب برای قهوه خوردن توی اصفهان", "expected": "item-054", "metadata": {"variant": "paraphrase", "kind": "link"}}
+{"id": "q-054-spelling", "prompt": "كافه هاي دنج اصفهان", "expected": "item-054", "metadata": {"variant": "spelling", "kind": "link"}}
+{"id": "q-055-keyword", "prompt": "مقایسه rust و go", "expected": "item-055", "metadata": {"variant": "keyword", "kind": "link"}}
+{"id": "q-055-paraphrase", "prompt": "کدوم زبان برنامه‌نویسی سیستمی رو یاد بگیرم", "expected": "item-055", "metadata": {"variant": "paraphrase", "kind": "link"}}
+{"id": "q-055-spelling", "prompt": "مقايسه rust و go", "expected": "item-055", "metadata": {"variant": "spelling", "kind": "link"}}
+{"id": "q-056-keyword", "prompt": "مدارک گرفتن پاسپورت", "expected": "item-056", "metadata": {"variant": "keyword", "kind": "link"}}
+{"id": "q-056-paraphrase", "prompt": "برای گذرنامه چی لازمه", "expected": "item-056", "metadata": {"variant": "paraphrase", "kind": "link"}}
+{"id": "q-056-spelling", "prompt": "مدارك گرفتن پاسپورت", "expected": "item-056", "metadata": {"variant": "spelling", "kind": "link"}}
+{"id": "q-057-keyword", "prompt": "اجرای مدل زبانی محلی ollama", "expected": "item-057", "metadata": {"variant": "keyword", "kind": "link"}}
+{"id": "q-057-paraphrase", "prompt": "هوش مصنوعی آفلاین روی کامپیوتر خودم", "expected": "item-057", "metadata": {"variant": "paraphrase", "kind": "link"}}
+{"id": "q-057-spelling", "prompt": "اجراي مدل زباني محلي ollama", "expected": "item-057", "metadata": {"variant": "spelling", "kind": "link"}}
+{"id": "q-058-keyword", "prompt": "درمان خانگی سرماخوردگی", "expected": "item-058", "metadata": {"variant": "keyword", "kind": "link"}}
+{"id": "q-058-paraphrase", "prompt": "وقتی سرما خوردم چی بخورم", "expected": "item-058", "metadata": {"variant": "paraphrase", "kind": "link"}}
+{"id": "q-058-spelling", "prompt": "درمان خانگي سرماخوردگي", "expected": "item-058", "metadata": {"variant": "spelling", "kind": "link"}}
+{"id": "q-059-keyword", "prompt": "سریال شهرزاد خلاصه", "expected": "item-059", "metadata": {"variant": "keyword", "kind": "link"}}
+{"id": "q-059-paraphrase", "prompt": "داستان مجموعه‌ی تلویزیونی ایرانی درباره‌ی تهران قدیم", "expected": "item-059", "metadata": {"variant": "paraphrase", "kind": "link"}}
+{"id": "q-059-spelling", "prompt": "سريال شهرزاد خلاصه", "expected": "item-059", "metadata": {"variant": "spelling", "kind": "link"}}
+{"id": "q-060-keyword", "prompt": "ساخت رزومه انگلیسی", "expected": "item-060", "metadata": {"variant": "keyword", "kind": "link"}}
+{"id": "q-060-paraphrase", "prompt": "نوشتن سی‌وی برای اپلای کار خارجی", "expected": "item-060", "metadata": {"variant": "paraphrase", "kind": "link"}}
+{"id": "q-060-spelling", "prompt": "ساخت رزومه انگليسي", "expected": "item-060", "metadata": {"variant": "spelling", "kind": "link"}}
+{"id": "q-061-keyword", "prompt": "تعویض روغن ماشین", "expected": "item-061", "metadata": {"variant": "keyword", "kind": "voice"}}
+{"id": "q-061-paraphrase", "prompt": "سرویس دوره‌ای خودرو", "expected": "item-061", "metadata": {"variant": "paraphrase", "kind": "voice"}}
+{"id": "q-061-spelling", "prompt": "تعويض روغن ماشين", "expected": "item-061", "metadata": {"variant": "spelling", "kind": "voice"}}
+{"id": "q-062-keyword", "prompt": "ناهار جمعه خونه مامان آش رشته", "expected": "item-062", "metadata": {"variant": "keyword", "kind": "voice"}}
+{"id": "q-062-paraphrase", "prompt": "مهمونی آخر هفته منزل مادر", "expected": "item-062", "metadata": {"variant": "paraphrase", "kind": "voice"}}
+{"id": "q-062-spelling", "prompt": "ناهار جمعه خونه مامان آش رشته", "expected": "item-062", "metadata": {"variant": "spelling", "kind": "voice"}}
+{"id": "q-063-keyword", "prompt": "ایده ویدیو یوتیوب اشتباه برنامه نویس", "expected": "item-063", "metadata": {"variant": "keyword", "kind": "voice"}}
+{"id": "q-063-paraphrase", "prompt": "محتوا برای کانال آموزشی", "expected": "item-063", "metadata": {"variant": "paraphrase", "kind": "voice"}}
+{"id": "q-063-spelling", "prompt": "ايده ويديو يوتيوب اشتباه برنامه نويس", "expected": "item-063", "metadata": {"variant": "spelling", "kind": "voice"}}
+{"id": "q-064-keyword", "prompt": "جلسه مشتری طراحی سایت پیش پرداخت", "expected": "item-064", "metadata": {"variant": "keyword", "kind": "voice"}}
+{"id": "q-064-paraphrase", "prompt": "توافق قرارداد وبسایت با کارفرما", "expected": "item-064", "metadata": {"variant": "paraphrase", "kind": "voice"}}
+{"id": "q-064-spelling", "prompt": "جلسه مشتري طراحي سايت پيش پرداخت", "expected": "item-064", "metadata": {"variant": "spelling", "kind": "voice"}}
+{"id": "q-065-keyword", "prompt": "تعمیر کولر آقای صادقی", "expected": "item-065", "metadata": {"variant": "keyword", "kind": "voice"}}
+{"id": "q-065-paraphrase", "prompt": "سیستم سرمایشی خراب شده", "expected": "item-065", "metadata": {"variant": "paraphrase", "kind": "voice"}}
+{"id": "q-065-spelling", "prompt": "تعمير كولر آقاي صادقي", "expected": "item-065", "metadata": {"variant": "spelling", "kind": "voice"}}
+{"id": "q-066-keyword", "prompt": "اسلاید کنفرانس هفته بعد", "expected": "item-066", "metadata": {"variant": "keyword", "kind": "voice"}}
+{"id": "q-066-paraphrase", "prompt": "ارائه‌ی سمینار با نمودار", "expected": "item-066", "metadata": {"variant": "paraphrase", "kind": "voice"}}
+{"id": "q-066-spelling", "prompt": "اسلايد كنفرانس هفته بعد", "expected": "item-066", "metadata": {"variant": "spelling", "kind": "voice"}}
+{"id": "q-067-keyword", "prompt": "قرص آهن دکتر آزمایش خون", "expected": "item-067", "metadata": {"variant": "keyword", "kind": "voice"}}
+{"id": "q-067-paraphrase", "prompt": "توصیه‌ی پزشک درباره‌ی کم‌خونی", "expected": "item-067", "metadata": {"variant": "paraphrase", "kind": "voice"}}
+{"id": "q-067-spelling", "prompt": "قرص آهن دكتر آزمايش خون", "expected": "item-067", "metadata": {"variant": "spelling", "kind": "voice"}}
+{"id": "q-068-keyword", "prompt": "شعر حافظ دوش دیدم ملائک", "expected": "item-068", "metadata": {"variant": "keyword", "kind": "voice"}}
+{"id": "q-068-paraphrase", "prompt": "غزلی که سر کلاس ادبیات خوندن", "expected": "item-068", "metadata": {"variant": "paraphrase", "kind": "voice"}}
+{"id": "q-068-spelling", "prompt": "شعر حافظ دوش ديدم ملائك", "expected": "item-068", "metadata": {"variant": "spelling", "kind": "voice"}}
+{"id": "q-069-keyword", "prompt": "قیمت یخچال و لباسشویی", "expected": "item-069", "metadata": {"variant": "keyword", "kind": "voice"}}
+{"id": "q-069-paraphrase", "prompt": "نرخ لوازم خانگی که پرسیدم", "expected": "item-069", "metadata": {"variant": "paraphrase", "kind": "voice"}}
+{"id": "q-069-spelling", "prompt": "قيمت يخچال و لباسشويي", "expected": "item-069", "metadata": {"variant": "spelling", "kind": "voice"}}
+{"id": "q-070-keyword", "prompt": "پسورد جدید جیمیل", "expected": "item-070", "metadata": {"variant": "keyword", "kind": "voice"}}
+{"id": "q-070-paraphrase", "prompt": "رمز ایمیل گوگل", "expected": "item-070", "metadata": {"variant": "paraphrase", "kind": "voice"}}
+{"id": "q-070-spelling", "prompt": "پسورد جديد جيميل", "expected": "item-070", "metadata": {"variant": "spelling", "kind": "voice"}}
+{"id": "q-071-keyword", "prompt": "کلاس زبان آرین شهریه", "expected": "item-071", "metadata": {"variant": "keyword", "kind": "voice"}}
+{"id": "q-071-paraphrase", "prompt": "برنامه‌ی آموزشگاه انگلیسی پسرم", "expected": "item-071", "metadata": {"variant": "paraphrase", "kind": "voice"}}
+{"id": "q-071-spelling", "prompt": "كلاس زبان آرين شهريه", "expected": "item-071", "metadata": {"variant": "spelling", "kind": "voice"}}
+{"id": "q-072-keyword", "prompt": "شارژ ساختمان آسانسور", "expected": "item-072", "metadata": {"variant": "keyword", "kind": "voice"}}
+{"id": "q-072-paraphrase", "prompt": "تصمیم مدیریت آپارتمان درباره‌ی هزینه‌ها", "expected": "item-072", "metadata": {"variant": "paraphrase", "kind": "voice"}}
+{"id": "q-072-spelling", "prompt": "شارژ ساختمان آسانسور", "expected": "item-072", "metadata": {"variant": "spelling", "kind": "voice"}}
+{"id": "q-073-keyword", "prompt": "ایده پایان نامه تحلیل احساسات فارسی", "expected": "item-073", "metadata": {"variant": "keyword", "kind": "voice"}}
+{"id": "q-073-paraphrase", "prompt": "موضوع تز ارشد درباره‌ی پردازش زبان", "expected": "item-073", "metadata": {"variant": "paraphrase", "kind": "voice"}}
+{"id": "q-073-spelling", "prompt": "ايده پايان نامه تحليل احساسات فارسي", "expected": "item-073", "metadata": {"variant": "spelling", "kind": "voice"}}
+{"id": "q-074-keyword", "prompt": "کتاب کلیدر جلد سوم", "expected": "item-074", "metadata": {"variant": "keyword", "kind": "voice"}}
+{"id": "q-074-paraphrase", "prompt": "رمان دولت‌آبادی که دارم می‌خونم", "expected": "item-074", "metadata": {"variant": "paraphrase", "kind": "voice"}}
+{"id": "q-074-spelling", "prompt": "كتاب كليدر جلد سوم", "expected": "item-074", "metadata": {"variant": "spelling", "kind": "voice"}}
+{"id": "q-075-keyword", "prompt": "رستوران شهرزاد کباب بختیاری", "expected": "item-075", "metadata": {"variant": "keyword", "kind": "voice"}}
+{"id": "q-075-paraphrase", "prompt": "جای خوب برای غذای ایرانی با مهمون", "expected": "item-075", "metadata": {"variant": "paraphrase", "kind": "voice"}}
+{"id": "q-075-spelling", "prompt": "رستوران شهرزاد كباب بختياري", "expected": "item-075", "metadata": {"variant": "spelling", "kind": "voice"}}
+{"id": "q-076-keyword", "prompt": "قرارداد اجاره مسکن موجر کریمی", "expected": "item-076", "metadata": {"variant": "keyword", "kind": "pdf"}}
+{"id": "q-076-paraphrase", "prompt": "سند کرایه‌ی خانه با شرایط تعمیرات", "expected": "item-076", "metadata": {"variant": "paraphrase", "kind": "pdf"}}
+{"id": "q-076-spelling", "prompt": "قرارداد اجاره مسكن موجر كريمي", "expected": "item-076", "metadata": {"variant": "spelling", "kind": "pdf"}}
+{"id": "q-077-keyword", "prompt": "کارنامه ترم پاییز معدل", "expected": "item-077", "metadata": {"variant": "keyword", "kind": "pdf"}}
+{"id": "q-077-paraphrase", "prompt": "نمره‌های درس‌های دانشگاه", "expected": "item-077", "metadata": {"variant": "paraphrase", "kind": "pdf"}}
+{"id": "q-077-spelling", "prompt": "كارنامه ترم پاييز معدل", "expected": "item-077", "metadata": {"variant": "spelling", "kind": "pdf"}}
+{"id": "q-078-keyword", "prompt": "فاکتور خرید لپ تاپ لنوو", "expected": "item-078", "metadata": {"variant": "keyword", "kind": "pdf"}}
+{"id": "q-078-paraphrase", "prompt": "رسید کامپیوتر قابل حملی که خریدم با گارانتی", "expected": "item-078", "metadata": {"variant": "paraphrase", "kind": "pdf"}}
+{"id": "q-078-spelling", "prompt": "فاكتور خريد لپ تاپ لنوو", "expected": "item-078", "metadata": {"variant": "spelling", "kind": "pdf"}}
+{"id": "q-079-keyword", "prompt": "بیمه نامه شخص ثالث پارسیان", "expected": "item-079", "metadata": {"variant": "keyword", "kind": "pdf"}}
+{"id": "q-079-paraphrase", "prompt": "مدرک پوشش خسارت ماشین", "expected": "item-079", "metadata": {"variant": "paraphrase", "kind": "pdf"}}
+{"id": "q-079-spelling", "prompt": "بيمه نامه شخص ثالث پارسيان", "expected": "item-079", "metadata": {"variant": "spelling", "kind": "pdf"}}
+{"id": "q-080-keyword", "prompt": "نتیجه آزمایش خون هموگلوبین فریتین", "expected": "item-080", "metadata": {"variant": "keyword", "kind": "pdf"}}
+{"id": "q-080-paraphrase", "prompt": "جواب چکاپ که کم‌خونی نشون داد", "expected": "item-080", "metadata": {"variant": "paraphrase", "kind": "pdf"}}
+{"id": "q-080-spelling", "prompt": "نتيجه آزمايش خون هموگلوبين فريتين", "expected": "item-080", "metadata": {"variant": "spelling", "kind": "pdf"}}
+{"id": "q-081-keyword", "prompt": "مقاله attention is all you need ترنسفورمر", "expected": "item-081", "metadata": {"variant": "keyword", "kind": "pdf"}}
+{"id": "q-081-paraphrase", "prompt": "پیپر اصلی معماری مدل‌های زبانی امروزی", "expected": "item-081", "metadata": {"variant": "paraphrase", "kind": "pdf"}}
+{"id": "q-081-spelling", "prompt": "مقاله attention is all you need ترنسفورمر", "expected": "item-081", "metadata": {"variant": "spelling", "kind": "pdf"}}
+{"id": "q-082-keyword", "prompt": "راهنمای لباسشویی اسنوا خطای E21", "expected": "item-082", "metadata": {"variant": "keyword", "kind": "pdf"}}
+{"id": "q-082-paraphrase", "prompt": "دفترچه‌ی دستگاه شستشو که آب رو خالی نمیکنه", "expected": "item-082", "metadata": {"variant": "paraphrase", "kind": "pdf"}}
+{"id": "q-082-spelling", "prompt": "راهنماي لباسشويي اسنوا خطاي E۲۱", "expected": "item-082", "metadata": {"variant": "spelling", "kind": "pdf"}}
+{"id": "q-083-keyword", "prompt": "برنامه سفر استانبول", "expected": "item-083", "metadata": {"variant": "keyword", "kind": "pdf"}}
+{"id": "q-083-paraphrase", "prompt": "برنامه‌ی تور ترکیه روز به روز", "expected": "item-083", "metadata": {"variant": "paraphrase", "kind": "pdf"}}
+{"id": "q-083-spelling", "prompt": "برنامه سفر استانبول", "expected": "item-083", "metadata": {"variant": "spelling", "kind": "pdf"}}
+{"id": "q-084-keyword", "prompt": "گواهی دوره کوبرنتیز", "expected": "item-084", "metadata": {"variant": "keyword", "kind": "pdf"}}
+{"id": "q-084-paraphrase", "prompt": "مدرک دوره‌ی ارکستریشن کانتینر", "expected": "item-084", "metadata": {"variant": "paraphrase", "kind": "pdf"}}
+{"id": "q-084-spelling", "prompt": "گواهي دوره كوبرنتيز", "expected": "item-084", "metadata": {"variant": "spelling", "kind": "pdf"}}
+{"id": "q-085-keyword", "prompt": "صورتجلسه مجمع عمومی سود", "expected": "item-085", "metadata": {"variant": "keyword", "kind": "pdf"}}
+{"id": "q-085-paraphrase", "prompt": "گزارش جلسه‌ی سهامداران درباره‌ی تقسیم منافع", "expected": "item-085", "metadata": {"variant": "paraphrase", "kind": "pdf"}}
+{"id": "q-085-spelling", "prompt": "صورتجلسه مجمع عمومي سود", "expected": "item-085", "metadata": {"variant": "spelling", "kind": "pdf"}}
+{"id": "q-086-keyword", "prompt": "کاتالوگ باغبانی کود سم", "expected": "item-086", "metadata": {"variant": "keyword", "kind": "pdf"}}
+{"id": "q-086-paraphrase", "prompt": "وسایل نگهداری گل و گیاه", "expected": "item-086", "metadata": {"variant": "paraphrase", "kind": "pdf"}}
+{"id": "q-086-spelling", "prompt": "كاتالوگ باغباني كود سم", "expected": "item-086", "metadata": {"variant": "spelling", "kind": "pdf"}}
+{"id": "q-087-keyword", "prompt": "دستورالعمل دورکاری کارکنان", "expected": "item-087", "metadata": {"variant": "keyword", "kind": "pdf"}}
+{"id": "q-087-paraphrase", "prompt": "قوانین کار از خانه در شرکت", "expected": "item-087", "metadata": {"variant": "paraphrase", "kind": "pdf"}}
+{"id": "q-087-spelling", "prompt": "دستورالعمل دوركاري كاركنان", "expected": "item-087", "metadata": {"variant": "spelling", "kind": "pdf"}}
+{"id": "q-088-keyword", "prompt": "جزوه آمار توزیع نرمال", "expected": "item-088", "metadata": {"variant": "keyword", "kind": "pdf"}}
+{"id": "q-088-paraphrase", "prompt": "خلاصه‌ی درس احتمال درباره‌ی حد مرکزی", "expected": "item-088", "metadata": {"variant": "paraphrase", "kind": "pdf"}}
+{"id": "q-088-spelling", "prompt": "جزوه آمار توزيع نرمال", "expected": "item-088", "metadata": {"variant": "spelling", "kind": "pdf"}}
+{"id": "q-089-keyword", "prompt": "بلیط پرواز تهران مشهد", "expected": "item-089", "metadata": {"variant": "keyword", "kind": "pdf"}}
+{"id": "q-089-paraphrase", "prompt": "زمان حرکت هواپیمای زیارتی", "expected": "item-089", "metadata": {"variant": "paraphrase", "kind": "pdf"}}
+{"id": "q-089-spelling", "prompt": "بليط پرواز تهران مشهد", "expected": "item-089", "metadata": {"variant": "spelling", "kind": "pdf"}}
+{"id": "q-090-keyword", "prompt": "مدارک وام مسکن ضامن", "expected": "item-090", "metadata": {"variant": "keyword", "kind": "pdf"}}
+{"id": "q-090-paraphrase", "prompt": "برای تسهیلات خرید خانه چه کاغذهایی لازمه", "expected": "item-090", "metadata": {"variant": "paraphrase", "kind": "pdf"}}
+{"id": "q-090-spelling", "prompt": "مدارك وام مسكن ضامن", "expected": "item-090", "metadata": {"variant": "spelling", "kind": "pdf"}}
+{"id": "q-091-keyword", "prompt": "خرید افق کوروش", "expected": "item-091", "metadata": {"variant": "keyword", "kind": "transaction"}}
+{"id": "q-091-paraphrase", "prompt": "پولی که برای سوپرمارکت دادم", "expected": "item-091", "metadata": {"variant": "paraphrase", "kind": "transaction"}}
+{"id": "q-091-spelling", "prompt": "خريد افق كوروش", "expected": "item-091", "metadata": {"variant": "spelling", "kind": "transaction"}}
+{"id": "q-092-keyword", "prompt": "واریز حقوق آذر", "expected": "item-092", "metadata": {"variant": "keyword", "kind": "transaction"}}
+{"id": "q-092-paraphrase", "prompt": "پول ماهانه‌ای که از شرکت گرفتم", "expected": "item-092", "metadata": {"variant": "paraphrase", "kind": "transaction"}}
+{"id": "q-092-spelling", "prompt": "واريز حقوق آذر", "expected": "item-092", "metadata": {"variant": "spelling", "kind": "transaction"}}
+{"id": "q-093-keyword", "prompt": "پرداخت اجاره بها", "expected": "item-093", "metadata": {"variant": "keyword", "kind": "transaction"}}
+{"id": "q-093-paraphrase", "prompt": "پولی که بابت کرایه‌ی خونه رفت", "expected": "item-093", "metadata": {"variant": "paraphrase", "kind": "transaction"}}
+{"id": "q-093-spelling", "prompt": "پرداخت اجاره بها", "expected": "item-093", "metadata": {"variant": "spelling", "kind": "transaction"}}
+{"id": "q-094-keyword", "prompt": "خرید اسنپ فود", "expected": "item-094", "metadata": {"variant": "keyword", "kind": "transaction"}}
+{"id": "q-094-paraphrase", "prompt": "سفارش غذای آنلاین که حساب شد", "expected": "item-094", "metadata": {"variant": "paraphrase", "kind": "transaction"}}
+{"id": "q-094-spelling", "prompt": "خريد اسنپ فود", "expected": "item-094", "metadata": {"variant": "spelling", "kind": "transaction"}}
+{"id": "q-095-keyword", "prompt": "پرداخت قبض گاز", "expected": "item-095", "metadata": {"variant": "keyword", "kind": "transaction"}}
+{"id": "q-095-paraphrase", "prompt": "هزینه‌ی گرمایش زمستون", "expected": "item-095", "metadata": {"variant": "paraphrase", "kind": "transaction"}}
+{"id": "q-095-spelling", "prompt": "پرداخت قبض گاز", "expected": "item-095", "metadata": {"variant": "spelling", "kind": "transaction"}}
+{"id": "q-096-keyword", "prompt": "کارت به کارت علی محمدی", "expected": "item-096", "metadata": {"variant": "keyword", "kind": "transaction"}}
+{"id": "q-096-paraphrase", "prompt": "پولی که برای دوستم فرستادم", "expected": "item-096", "metadata": {"variant": "paraphrase", "kind": "transaction"}}
+{"id": "q-096-spelling", "prompt": "كارت به كارت علي محمدي", "expected": "item-096", "metadata": {"variant": "spelling", "kind": "transaction"}}
+{"id": "q-097-keyword", "prompt": "پرداخت شارژ ساختمان", "expected": "item-097", "metadata": {"variant": "keyword", "kind": "transaction"}}
+{"id": "q-097-paraphrase", "prompt": "هزینه‌ی ماهانه‌ی مدیریت آپارتمان", "expected": "item-097", "metadata": {"variant": "paraphrase", "kind": "transaction"}}
+{"id": "q-097-spelling", "prompt": "پرداخت شارژ ساختمان", "expected": "item-097", "metadata": {"variant": "spelling", "kind": "transaction"}}
+{"id": "q-098-keyword", "prompt": "خرید لپ تاپ دیجی کالا", "expected": "item-098", "metadata": {"variant": "keyword", "kind": "transaction"}}
+{"id": "q-098-paraphrase", "prompt": "بزرگ‌ترین خرید الکترونیکی امسالم", "expected": "item-098", "metadata": {"variant": "paraphrase", "kind": "transaction"}}
+{"id": "q-098-spelling", "prompt": "خريد لپ تاپ ديجي كالا", "expected": "item-098", "metadata": {"variant": "spelling", "kind": "transaction"}}
+{"id": "q-099-keyword", "prompt": "واریز سود سپرده", "expected": "item-099", "metadata": {"variant": "keyword", "kind": "transaction"}}
+{"id": "q-099-paraphrase", "prompt": "سود ماهانه‌ی بانک", "expected": "item-099", "metadata": {"variant": "paraphrase", "kind": "transaction"}}
+{"id": "q-099-spelling", "prompt": "واريز سود سپرده", "expected": "item-099", "metadata": {"variant": "spelling", "kind": "transaction"}}
+{"id": "q-100-keyword", "prompt": "خرید بنزین", "expected": "item-100", "metadata": {"variant": "keyword", "kind": "transaction"}}
+{"id": "q-100-paraphrase", "prompt": "پول سوخت ماشین", "expected": "item-100", "metadata": {"variant": "paraphrase", "kind": "transaction"}}
+{"id": "q-100-spelling", "prompt": "خريد بنزين", "expected": "item-100", "metadata": {"variant": "spelling", "kind": "transaction"}}
+{"id": "q-101-keyword", "prompt": "کتاب امانتی کتابخانه سووشون", "expected": "item-101", "metadata": {"variant": "keyword", "kind": "text"}}
+{"id": "q-101-paraphrase", "prompt": "مهلت پس دادن کتاب‌ها", "expected": "item-101", "metadata": {"variant": "paraphrase", "kind": "text"}}
+{"id": "q-101-spelling", "prompt": "كتاب امانتي كتابخانه سووشون", "expected": "item-101", "metadata": {"variant": "spelling", "kind": "text"}}
+{"id": "q-102-keyword", "prompt": "تاریخ تولد مامان و بابا", "expected": "item-102", "metadata": {"variant": "keyword", "kind": "text"}}
+{"id": "q-102-paraphrase", "prompt": "مناسبت‌های خانوادگی که نباید فراموش کنم", "expected": "item-102", "metadata": {"variant": "paraphrase", "kind": "text"}}
+{"id": "q-102-spelling", "prompt": "تاريخ تولد مامان و بابا", "expected": "item-102", "metadata": {"variant": "spelling", "kind": "text"}}
+{"id": "q-103-keyword", "prompt": "تلفن مدیر ساختمان نوری", "expected": "item-103", "metadata": {"variant": "keyword", "kind": "text"}}
+{"id": "q-103-paraphrase", "prompt": "شماره‌ی کسی که مسئول آپارتمانه", "expected": "item-103", "metadata": {"variant": "paraphrase", "kind": "text"}}
+{"id": "q-103-spelling", "prompt": "تلفن مدير ساختمان نوري", "expected": "item-103", "metadata": {"variant": "spelling", "kind": "text"}}
+{"id": "q-104-keyword", "prompt": "شناسه ملی شرکت آسمان داده", "expected": "item-104", "metadata": {"variant": "keyword", "kind": "text"}}
+{"id": "q-104-paraphrase", "prompt": "اطلاعات حقوقی کارفرما برای صورتحساب", "expected": "item-104", "metadata": {"variant": "paraphrase", "kind": "text"}}
+{"id": "q-104-spelling", "prompt": "شناسه ملي شركت آسمان داده", "expected": "item-104", "metadata": {"variant": "spelling", "kind": "text"}}
+{"id": "q-105-keyword", "prompt": "اسم گربه", "expected": "item-105", "metadata": {"variant": "keyword", "kind": "text"}}
+{"id": "q-105-paraphrase", "prompt": "نام حیوان خانگی جدید", "expected": "item-105", "metadata": {"variant": "paraphrase", "kind": "text"}}
+{"id": "q-105-spelling", "prompt": "اسم گربه", "expected": "item-105", "metadata": {"variant": "spelling", "kind": "text"}}
+{"id": "q-106-keyword", "prompt": "گیاهان آپارتمانی کم نور", "expected": "item-106", "metadata": {"variant": "keyword", "kind": "text"}}
+{"id": "q-106-paraphrase", "prompt": "گل‌هایی که بدون آفتاب زنده می‌مونن", "expected": "item-106", "metadata": {"variant": "paraphrase", "kind": "text"}}
+{"id": "q-106-spelling", "prompt": "گياهان آپارتماني كم نور", "expected": "item-106", "metadata": {"variant": "spelling", "kind": "text"}}
+{"id": "q-107-keyword", "prompt": "هدیه روز معلم", "expected": "item-107", "metadata": {"variant": "keyword", "kind": "text"}}
+{"id": "q-107-paraphrase", "prompt": "کادو برای آموزگار پسرم", "expected": "item-107", "metadata": {"variant": "paraphrase", "kind": "text"}}
+{"id": "q-107-spelling", "prompt": "هديه روز معلم", "expected": "item-107", "metadata": {"variant": "spelling", "kind": "text"}}
+{"id": "q-108-keyword", "prompt": "آی پی سرور تست", "expected": "item-108", "metadata": {"variant": "keyword", "kind": "text"}}
+{"id": "q-108-paraphrase", "prompt": "آدرس ماشین آزمایشی برای استقرار", "expected": "item-108", "metadata": {"variant": "paraphrase", "kind": "text"}}
+{"id": "q-108-spelling", "prompt": "آي پي سرور تست", "expected": "item-108", "metadata": {"variant": "spelling", "kind": "text"}}
+{"id": "q-109-keyword", "prompt": "کلید api نقشه نشان", "expected": "item-109", "metadata": {"variant": "keyword", "kind": "text"}}
+{"id": "q-109-paraphrase", "prompt": "سهمیه‌ی سرویس مسیریابی ایرانی", "expected": "item-109", "metadata": {"variant": "paraphrase", "kind": "text"}}
+{"id": "q-109-spelling", "prompt": "كليد api نقشه نشان", "expected": "item-109", "metadata": {"variant": "spelling", "kind": "text"}}
+{"id": "q-110-keyword", "prompt": "سفر یزد کاشان کویر مرنجاب", "expected": "item-110", "metadata": {"variant": "keyword", "kind": "text"}}
+{"id": "q-110-paraphrase", "prompt": "برنامه‌ی گشت تابستونی در شهرهای کویری", "expected": "item-110", "metadata": {"variant": "paraphrase", "kind": "text"}}
+{"id": "q-110-spelling", "prompt": "سفر يزد كاشان كوير مرنجاب", "expected": "item-110", "metadata": {"variant": "spelling", "kind": "text"}}
+{"id": "q-111-keyword", "prompt": "مقایسه اینترنت فیبر نوری adsl", "expected": "item-111", "metadata": {"variant": "keyword", "kind": "text"}}
+{"id": "q-111-paraphrase", "prompt": "کدوم سرویس اینترنت خونگی ارزون‌تره", "expected": "item-111", "metadata": {"variant": "paraphrase", "kind": "text"}}
+{"id": "q-111-spelling", "prompt": "مقايسه اينترنت فيبر نوري adsl", "expected": "item-111", "metadata": {"variant": "spelling", "kind": "text"}}
+{"id": "q-112-keyword", "prompt": "برنامه ماه رمضان سحری افطار", "expected": "item-112", "metadata": {"variant": "keyword", "kind": "text"}}
+{"id": "q-112-paraphrase", "prompt": "زمان‌بندی روزه‌داری", "expected": "item-112", "metadata": {"variant": "paraphrase", "kind": "text"}}
+{"id": "q-112-spelling", "prompt": "برنامه ماه رمضان سحري افطار", "expected": "item-112", "metadata": {"variant": "spelling", "kind": "text"}}

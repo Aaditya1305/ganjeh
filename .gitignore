@@ -20,7 +20,7 @@ build/
 *.egg-info/
 
 # local data / models / reports
-data/
+/data/
 .cache/
 eval/results/*.local.json
 .persianeval_cache/
