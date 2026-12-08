@@ -3,12 +3,12 @@ revision = 3
 requires-python = ">=3.12"
 resolution-markers = [
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy'",
-    "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy'",
-    "python_full_version == '3.13.*' and platform_python_implementation != 'PyPy'",
-    "python_full_version < '3.13' and platform_python_implementation != 'PyPy'",
     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy'",
+    "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy'",
     "python_full_version == '3.14.*' and platform_python_implementation == 'PyPy'",
+    "python_full_version == '3.13.*' and platform_python_implementation != 'PyPy'",
     "python_full_version == '3.13.*' and platform_python_implementation == 'PyPy'",
+    "python_full_version < '3.13' and platform_python_implementation != 'PyPy'",
     "python_full_version < '3.13' and platform_python_implementation == 'PyPy'",
 ]
 
@@ -195,7 +195,17 @@ wheels = [
 [[package]]
 name = "bank-sms-ir"
 version = "0.1.0"
-source = { git = "https://github.com/Abolfazlrwm/bank-sms-ir?subdirectory=python&tag=v0.1.0#c49a994d07cc22aaee15a742c443db2524e5d850" }
+source = { url = "https://github.com/Abolfazlrwm/bank-sms-ir/archive/c49a994d07cc22aaee15a742c443db2524e5d850.tar.gz", subdirectory = "python" }
+sdist = { hash = "sha256:e0391680f35e9fc3ddc17f5c586e46ed6c73ee5f083fc33c4067a85365c0ad02" }
+
+[package.metadata]
+requires-dist = [
+    { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.10" },
+    { name = "pytest", marker = "extra == 'dev'", specifier = ">=8" },
+    { name = "pytest-cov", marker = "extra == 'dev'", specifier = ">=5" },
+    { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.6" },
+]
+provides-extras = ["dev"]
 
 [[package]]
 name = "certifi"
@@ -798,7 +808,7 @@ local-embeddings = [
 requires-dist = [
     { name = "alembic", specifier = ">=1.14" },
     { name = "asyncpg", specifier = ">=0.30" },
-    { name = "bank-sms-ir", git = "https://github.com/Abolfazlrwm/bank-sms-ir?subdirectory=python&tag=v0.1.0" },
+    { name = "bank-sms-ir", url = "https://github.com/Abolfazlrwm/bank-sms-ir/archive/c49a994d07cc22aaee15a742c443db2524e5d850.tar.gz", subdirectory = "python" },
     { name = "cryptography", specifier = ">=44" },
     { name = "fastembed", marker = "extra == 'local-embeddings'", specifier = ">=0.5" },
     { name = "httpx", specifier = ">=0.28" },

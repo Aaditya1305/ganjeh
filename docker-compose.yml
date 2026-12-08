@@ -1,0 +1,100 @@
+# Ganjeh — self-host with one command:  docker compose up -d
+# Mode is chosen by COMPOSE_PROFILES in .env:
+#   polling (default) — the bot long-polls Telegram/Bale; no domain or TLS needed
+#   webhook           — Caddy + API receive webhooks on https://$GANJEH_DOMAIN
+#   add ",ollama"     — run a local LLM next to it
+
+x-app: &app
+  image: ${GANJEH_IMAGE:-ghcr.io/abolfazlrwm/ganjeh:latest}
+  build: .
+  env_file: .env
+  restart: unless-stopped
+  depends_on:
+    migrate:
+      condition: service_completed_successfully
+    redis:
+      condition: service_healthy
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: ganjeh
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+      POSTGRES_DB: ganjeh
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ganjeh -d ganjeh"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  migrate:
+    image: ${GANJEH_IMAGE:-ghcr.io/abolfazlrwm/ganjeh:latest}
+    build: .
+    env_file: .env
+    command: ["ganjeh-api", "migrate"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  worker:
+    <<: *app
+    command: ["ganjeh-worker", "run"]
+    volumes:
+      - models:/data/models
+
+  bot:
+    <<: *app
+    command: ["ganjeh-bot", "poll"]
+    profiles: ["polling"]
+
+  api:
+    <<: *app
+    command: ["ganjeh-api", "serve"]
+    ports:
+      - "127.0.0.1:8000:8000"
+    profiles: ["webhook", "api"]
+
+  caddy:
+    image: caddy:2-alpine
+    environment:
+      GANJEH_DOMAIN: ${GANJEH_DOMAIN:-localhost}
+    ports:
+      - "443:443"
+      - "80:80"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddydata:/data
+    depends_on: [api]
+    profiles: ["webhook"]
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama
+    volumes:
+      - ollama:/root/.ollama
+    profiles: ["ollama"]
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  redisdata:
+  models:
+  caddydata:
+  ollama:
