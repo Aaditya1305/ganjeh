@@ -216,7 +216,7 @@ class Store:
         rows = await session.execute(
             select(Item.kind, func.count()).where(Item.user_id == ctx.id).group_by(Item.kind)
         )
-        return {kind: int(n) for kind, n in rows.tuples()}
+        return {str(row[0]): int(row[1]) for row in rows}
 
     async def delete_item(self, session: AsyncSession, ctx: UserContext, item_id: int) -> bool:
         result = await session.execute(

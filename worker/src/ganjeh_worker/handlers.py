@@ -1,0 +1,389 @@
+"""Route one incoming message to the right action and reply in Persian.
+
+Logging rule: ids, kinds and error codes only — never message content.
+"""
+
+from __future__ import annotations
+
+import json
+import logging
+import secrets
+from collections.abc import Awaitable, Callable
+from datetime import UTC, datetime
+
+from ganjeh_bot.models import IncomingMessage
+from ganjeh_core.answer import Source, answer
+from ganjeh_core.db.session import transaction
+from ganjeh_core.jalali import MONTHS, TEHRAN, month_bounds, today_jalali
+from ganjeh_core.processing.finance import format_toman, parse_bank_sms
+from ganjeh_core.processing.links import find_urls
+from ganjeh_core.processing.telegram_export import ExportFormatError, parse_export
+from ganjeh_core.reminders import has_trigger, parse_reminder
+from ganjeh_core.store import UserContext
+from ganjeh_core.text import fold, normalize, snippet, to_ascii_digits
+from ganjeh_worker import pipeline, replies
+from ganjeh_worker.context import WorkerContext
+from ganjeh_worker.replies import num
+
+logger = logging.getLogger(__name__)
+
+Handler = Callable[[WorkerContext, UserContext, IncomingMessage], Awaitable[str | None]]
+SEARCH_PREFIXES = ("؟", "?")
+MAX_IMPORT_MESSAGES = 20_000
+
+
+async def handle_message(w: WorkerContext, msg: IncomingMessage) -> None:
+    adapter = w.adapters.get(msg.platform)
+    if adapter is None:
+        logger.warning("no adapter configured for %s", msg.platform)
+        return
+    async with transaction(w.sessions) as session:
+        user = await w.store.get_or_create_user(session, msg.platform, msg.user_id, msg.chat_id)
+    reply = await _quota_check(w, user, msg)
+    if reply is None:
+        try:
+            reply = await dispatch(w, user, msg)
+        except Exception:
+            logger.exception("message %s:%s failed", msg.platform, msg.update_id)
+            reply = "متأسفم، در پردازش این پیام خطایی رخ داد. دوباره امتحان کن."
+    if reply:
+        await adapter.send_text(msg.chat_id, reply, reply_to=msg.message_id)
+
+
+async def _quota_check(w: WorkerContext, user: UserContext, msg: IncomingMessage) -> str | None:
+    s = w.settings
+    if s.daily_quota_items is None and s.daily_quota_asks is None:
+        return None
+    burst = await w.limiter.take(f"u{user.id}", capacity=20, refill_per_s=0.2)
+    if not burst.allowed:
+        return f"کمی آهسته‌تر 🙂 {num(int(burst.retry_after_s) + 1)} ثانیه‌ی دیگر دوباره بفرست."
+    if (
+        msg.command == "ask"
+        and s.daily_quota_asks is not None
+        and not (await w.limiter.daily(f"u{user.id}:ask", s.daily_quota_asks)).allowed
+    ):
+        return f"سهمیه‌ی امروزِ /ask در نسخه‌ی دمو ({num(s.daily_quota_asks)}) تمام شد. فردا دوباره امتحان کن یا گنجه را روی سرور خودت اجرا کن."
+    is_save = msg.command is None and not msg.text.startswith(SEARCH_PREFIXES)
+    if (
+        is_save
+        and s.daily_quota_items is not None
+        and not (await w.limiter.daily(f"u{user.id}:save", s.daily_quota_items)).allowed
+    ):
+        return f"سهمیه‌ی ذخیره‌ی امروز در نسخه‌ی دمو ({num(s.daily_quota_items)} مورد) تمام شد."
+    return None
+
+
+async def dispatch(w: WorkerContext, user: UserContext, msg: IncomingMessage) -> str | None:
+    if msg.command is not None:
+        handler = COMMANDS.get(msg.command)
+        if handler is None:
+            return "این دستور را نمی‌شناسم. /help را ببین."
+        return await handler(w, user, msg)
+    if msg.document is not None:
+        return await on_document(w, user, msg)
+    if msg.voice is not None:
+        view, note = await pipeline.save_voice(w, user, msg.voice, msg.text, msg.platform)
+        return replies.saved(view, note or "")
+    text = normalize(msg.text)
+    if not text:
+        if msg.photo is not None:
+            return "عکس بدون توضیح فعلاً قابل جستجو نیست (OCR فارسی در نقشه‌ی راه است). یک توضیح (caption) کنارش بنویس تا ذخیره شود."
+        return None
+    if text.startswith(SEARCH_PREFIXES):
+        return await search_reply(w, user, text.lstrip("؟? "))
+    if has_trigger(text):
+        return await on_reminder(w, user, text)
+    if (tx := parse_bank_sms(text, msg.forward_date or msg.date)) is not None:
+        view = await pipeline.save_transaction(w, user, text, tx, msg.platform)
+        sign = "🔻 برداشت" if tx.direction == "out" else "🔺 واریز"
+        return replies.saved(view, f"{sign} {format_toman(tx.amount_rial)} · {tx.bank_name or ''}")
+    if urls := find_urls(text):
+        note = text.replace(urls[0], "").strip()
+        view = await pipeline.save_link(w, user, urls[0], note, msg.platform)
+        extra = "⚠️ صفحه خوانده نشد؛ خود لینک ذخیره شد." if view.error else ""
+        return replies.saved(view, extra)
+    view = await pipeline.save_text(w, user, text, msg.platform)
+    if msg.photo is not None:
+        return replies.saved(view, "متن کنار عکس ذخیره شد (خود تصویر هنوز پردازش نمی‌شود).")
+    return replies.saved(view)
+
+
+async def on_document(w: WorkerContext, user: UserContext, msg: IncomingMessage) -> str:
+    doc = msg.document
+    assert doc is not None
+    name = (doc.file_name or "").lower()
+    mime = doc.mime_type or ""
+    if mime == "application/pdf" or name.endswith(".pdf"):
+        view, note = await pipeline.save_pdf(w, user, doc, msg.text, msg.platform)
+        return replies.saved(view, note or "")
+    if name.endswith(".json") or mime == "application/json":
+        return await on_import(w, user, msg)
+    if msg.text:
+        view = await pipeline.save_text(w, user, normalize(msg.text), msg.platform)
+        return replies.saved(
+            view, "از این فایل فقط توضیحش ذخیره شد؛ فعلاً PDF و JSON پشتیبانی می‌شوند."
+        )
+    return "فعلاً فایل PDF و خروجی JSON تلگرام را پشتیبانی می‌کنم."
+
+
+async def on_import(w: WorkerContext, user: UserContext, msg: IncomingMessage) -> str:
+    assert msg.document is not None
+    data = await w.adapters[msg.platform].download(
+        msg.document, max_bytes=w.settings.max_file_mb * 1024 * 1024
+    )
+    try:
+        messages = list(parse_export(data))[:MAX_IMPORT_MESSAGES]
+    except ExportFormatError:
+        return "این فایل خروجی JSON تلگرام نیست.\n\n" + replies.IMPORT_HELP
+    if not messages:
+        return "پیامی برای واردکردن پیدا نشد."
+    items, links, transactions = await pipeline.import_messages(w, user, messages, "import")
+    lines = [f"📥 {num(items)} مورد از آرشیو تلگرام وارد شد."]
+    if links:
+        lines.append(f"🔗 {num(links)} لینک در پس‌زمینه خوانده و خلاصه می‌شود.")
+    if transactions:
+        lines.append(f"💳 {num(transactions)} پیامک بانکی به تراکنش تبدیل شد.")
+    lines.append("حالا امتحان کن: /search یا /ask")
+    return "\n".join(lines)
+
+
+async def on_reminder(w: WorkerContext, user: UserContext, text: str) -> str:
+    request = parse_reminder(text, datetime.now(TEHRAN))
+    if request is None:
+        return "زمانش را متوجه نشدم. مثلاً: «فردا ساعت ۹ یادم بنداز …» یا «۵ دی یادم بنداز …» یا «۲ ساعت دیگه یادم بنداز …»"
+    if request.due_at <= datetime.now(UTC):
+        return "این زمان گذشته است؛ یک زمان در آینده بگو."
+    async with transaction(w.sessions) as session:
+        reminder_id = await w.store.add_reminder(session, user, request.due_at, request.text)
+    return (
+        f"⏰ یادآور {num(reminder_id)} تنظیم شد:\n{replies.when(request.due_at)}\n«{request.text}»"
+    )
+
+
+# ------------------------------------------------------------------ commands
+
+
+async def cmd_help(w: WorkerContext, user: UserContext, msg: IncomingMessage) -> str:
+    return replies.HELP
+
+
+async def search_reply(
+    w: WorkerContext, user: UserContext, query: str, tag: str | None = None
+) -> str:
+    query = query.strip()
+    if not query:
+        return "بعد از /search عبارت جستجو را بنویس. مثلاً: /search قسط وام"
+    async with w.sessions() as session:
+        hits = await w.search.search(session, user, query, limit=5, tag=tag)
+        items = await w.store.get_items(session, user, [h.item_id for h in hits])
+        chunks = await w.search.chunk_texts(session, user, [h.chunk_id for h in hits])
+    if not hits:
+        return "چیزی پیدا نکردم 🤷"
+    lines = [f"🔎 نتایج «{snippet(query, 40)}»:"]
+    for index, hit in enumerate(hits, start=1):
+        if (item := items.get(hit.item_id)) is not None:
+            lines.append(replies.item_line(index, item, chunks.get(hit.chunk_id)))
+    return "\n\n".join(lines)
+
+
+async def cmd_search(w: WorkerContext, user: UserContext, msg: IncomingMessage) -> str:
+    return await search_reply(w, user, msg.args)
+
+
+async def cmd_ask(w: WorkerContext, user: UserContext, msg: IncomingMessage) -> str:
+    question = msg.args.strip()
+    if not question:
+        return "بعد از /ask سؤالت را بنویس. مثلاً: /ask رمز وای‌فای کافه چی بود؟"
+    async with w.sessions() as session:
+        hits = await w.search.search(session, user, question, limit=6)
+        items = await w.store.get_items(session, user, [h.item_id for h in hits])
+        chunks = await w.search.chunk_texts(session, user, [h.chunk_id for h in hits])
+    sources = [
+        Source(
+            n,
+            hit.item_id,
+            items[hit.item_id].label(),
+            items[hit.item_id].created_at,
+            chunks[hit.chunk_id],
+        )
+        for n, hit in enumerate(
+            (h for h in hits if h.item_id in items and h.chunk_id in chunks), start=1
+        )
+    ]
+    result = await answer(question, sources, w.llm)
+    if not result.sources:
+        return result.text
+    lines = [result.text, "", "منابع:"]
+    for source in result.sources:
+        if source.number in result.cited:
+            lines.append(
+                f"[{num(source.number)}] {source.label} — {replies.item_ref(source.item_id)}"
+            )
+    if not result.used_llm:
+        lines.append("\n(مدل زبانی فعال نیست؛ مرتبط‌ترین بخش‌های آرشیو نمایش داده شد.)")
+    return "\n".join(lines)
+
+
+async def cmd_recent(w: WorkerContext, user: UserContext, msg: IncomingMessage) -> str:
+    async with w.sessions() as session:
+        items = await w.store.recent_items(session, user, limit=8)
+        counts = await w.store.count_by_kind(session, user)
+    if not items:
+        return "هنوز چیزی ذخیره نکرده‌ای. هر چیزی بفرستی نگه می‌دارم!"
+    total = sum(counts.values())
+    lines = [f"🗂️ {num(total)} مورد در گنجه‌ی تو. آخرین‌ها:"]
+    lines += [replies.item_line(i, item) for i, item in enumerate(items, start=1)]
+    return "\n\n".join(lines)
+
+
+def _item_id(token: str) -> int | None:
+    token = to_ascii_digits(token).lstrip("#")
+    return int(token) if token.isdigit() else None
+
+
+async def cmd_tag(w: WorkerContext, user: UserContext, msg: IncomingMessage) -> str:
+    parts = msg.args.split()
+    if not parts:
+        return "برچسب زدن: /tag شماره برچسب۱ برچسب۲\nفهرست یک برچسب: /tag سفر"
+    item_id = _item_id(parts[0])
+    if item_id is not None and len(parts) > 1:
+        async with transaction(w.sessions) as session:
+            tags = await w.store.add_tags(session, user, item_id, parts[1:])
+        if not tags:
+            return f"مورد {replies.item_ref(item_id)} پیدا نشد."
+        return f"🏷️ برچسب‌های {replies.item_ref(item_id)}: " + " ".join(f"#{t}" for t in tags)
+    async with w.sessions() as session:
+        items = await w.store.items_with_tag(session, user, parts[0], limit=10)
+    if not items:
+        return f"چیزی با برچسب #{fold(parts[0]).lstrip('#')} پیدا نکردم."
+    return "\n\n".join(replies.item_line(i, item) for i, item in enumerate(items, start=1))
+
+
+def _month_from_args(args: str) -> tuple[int, int] | None:
+    today = today_jalali()
+    text = to_ascii_digits(args.strip())
+    if not text:
+        return today.year, today.month
+    if "/" in text:
+        year_text, _, month_text = text.partition("/")
+        if year_text.isdigit() and month_text.isdigit() and 1 <= int(month_text) <= 12:
+            return int(year_text), int(month_text)
+        return None
+    for index, name in enumerate(MONTHS, start=1):
+        if text.startswith(name) or fold(text).startswith(fold(name)):
+            rest = text[len(name) :].strip()
+            year = int(rest) if rest.isdigit() else today.year
+            if not rest and index > today.month:
+                year -= 1  # "/spent بهمن" in Azar means last year's Bahman
+            return year, index
+    return None
+
+
+async def cmd_spent(w: WorkerContext, user: UserContext, msg: IncomingMessage) -> str:
+    month = _month_from_args(msg.args)
+    if month is None:
+        return "ماه را نشناختم. مثال: /spent یا /spent آذر یا /spent 1405/9"
+    year, month_no = month
+    start, end = month_bounds(year, month_no)
+    async with w.sessions() as session:
+        rows = await w.store.transactions_between(session, user, start, end)
+    title = f"{MONTHS[month_no - 1]} {num(year)}"
+    if not rows:
+        return f"برای {title} تراکنشی ثبت نشده. پیامک بانکی را برایم فوروارد کن تا ثبت شود."
+    out = [r for r in rows if r.get("direction") == "out"]
+    income = [r for r in rows if r.get("direction") == "in"]
+    spent = sum(int(r["amount_rial"]) for r in out)
+    earned = sum(int(r["amount_rial"]) for r in income)
+    lines = [
+        f"💳 خلاصه‌ی {title}",
+        f"🔻 خرج: {format_toman(spent)} ({num(len(out))} تراکنش)",
+        f"🔺 واریز: {format_toman(earned)} ({num(len(income))} تراکنش)",
+    ]
+    biggest = sorted(out, key=lambda r: -int(r["amount_rial"]))[:3]
+    if biggest:
+        lines.append("بزرگ‌ترین خرج‌ها:")
+        for r in biggest:
+            moment = datetime.fromisoformat(r["occurred_at"])
+            lines.append(f"• {format_toman(int(r['amount_rial']))} — {replies.when(moment)}")
+    return "\n".join(lines)
+
+
+async def cmd_reminders(w: WorkerContext, user: UserContext, msg: IncomingMessage) -> str:
+    async with w.sessions() as session:
+        pending = await w.store.pending_reminders(session, user)
+    if not pending:
+        return "یادآور فعالی نداری. مثال: «فردا ساعت ۸ یادم بنداز دارو»"
+    lines = ["⏰ یادآورهای فعال:"]
+    lines += [
+        f"{num(rid)}. {replies.when(due)} — {snippet(text, 80)}" for rid, due, text in pending
+    ]
+    lines.append("لغو: /cancel شماره")
+    return "\n".join(lines)
+
+
+async def cmd_cancel(w: WorkerContext, user: UserContext, msg: IncomingMessage) -> str:
+    reminder_id = _item_id(msg.args.strip() or "x")
+    if reminder_id is None:
+        return "شماره‌ی یادآور را بنویس: /cancel ۱۲"
+    async with transaction(w.sessions) as session:
+        done = await w.store.cancel_reminder(session, user, reminder_id)
+    return "✅ لغو شد." if done else "یادآور فعالی با این شماره پیدا نشد."
+
+
+async def cmd_delete(w: WorkerContext, user: UserContext, msg: IncomingMessage) -> str:
+    item_id = _item_id(msg.args.strip() or "x")
+    if item_id is None:
+        return "شماره‌ی مورد را بنویس: /delete ۱۲"
+    async with transaction(w.sessions) as session:
+        done = await w.store.delete_item(session, user, item_id)
+    return "🗑️ حذف شد." if done else "موردی با این شماره پیدا نشد."
+
+
+async def cmd_import(w: WorkerContext, user: UserContext, msg: IncomingMessage) -> str:
+    return replies.IMPORT_HELP
+
+
+async def cmd_export(w: WorkerContext, user: UserContext, msg: IncomingMessage) -> None:
+    async with w.sessions() as session:
+        dump = await w.store.export(session, user)
+    data = json.dumps(dump, ensure_ascii=False, indent=2).encode("utf-8")
+    caption = f"📦 خروجی کامل گنجه: {num(len(dump['items']))} مورد"
+    await w.adapters[msg.platform].send_document(msg.chat_id, "ganjeh-export.json", data, caption)
+
+
+async def cmd_delete_all(w: WorkerContext, user: UserContext, msg: IncomingMessage) -> str:
+    key = f"ganjeh:delete:{user.id}"
+    given = to_ascii_digits(msg.args.strip())
+    stored = await w.redis.get(key)
+    expected = stored.encode() if isinstance(stored, str) else stored
+    if given and expected is not None and secrets.compare_digest(given.encode(), expected):
+        await w.redis.delete(key)
+        async with transaction(w.sessions) as session:
+            count = await w.store.delete_all(session, user)
+        logger.info("user %s deleted all data", user.id)
+        return f"🧹 همه‌ی داده‌هایت ({num(count)} مورد، به‌همراه تراکنش‌ها، یادآورها و کلید رمزنگاری) برای همیشه حذف شد."
+    code = f"{secrets.randbelow(9000) + 1000}"
+    await w.redis.set(key, code.encode(), ex=300)
+    return (
+        "⚠️ این کار همه‌ی داده‌هایت را برای همیشه حذف می‌کند و برگشت‌پذیر نیست.\n"
+        f"اگر مطمئنی تا ۵ دقیقه این را بفرست:\n/delete_all {code}\n"
+        "(قبلش می‌توانی با /export نسخه‌ی پشتیبان بگیری.)"
+    )
+
+
+COMMANDS: dict[str, Handler] = {
+    "start": cmd_help,
+    "help": cmd_help,
+    "search": cmd_search,
+    "s": cmd_search,
+    "ask": cmd_ask,
+    "recent": cmd_recent,
+    "tag": cmd_tag,
+    "spent": cmd_spent,
+    "reminders": cmd_reminders,
+    "cancel": cmd_cancel,
+    "delete": cmd_delete,
+    "import": cmd_import,
+    "export": cmd_export,
+    "delete_all": cmd_delete_all,
+}

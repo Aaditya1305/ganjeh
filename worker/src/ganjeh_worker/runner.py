@@ -1,0 +1,117 @@
+"""Worker loops: job consumers, crashed-job recovery and the reminder clock."""
+
+from __future__ import annotations
+
+import asyncio
+import contextlib
+import logging
+import os
+import socket
+from datetime import UTC, datetime
+
+from ganjeh_bot.adapters import BotApiError
+from ganjeh_bot.ingest import MESSAGE_JOB
+from ganjeh_bot.models import IncomingMessage
+from ganjeh_core.db.session import transaction
+from ganjeh_core.queue import Job
+from ganjeh_worker.context import WorkerContext
+from ganjeh_worker.handlers import handle_message
+from ganjeh_worker.pipeline import ENRICH_LINK_JOB, enrich_link
+from ganjeh_worker.replies import snippet_reminder
+
+logger = logging.getLogger(__name__)
+
+
+async def run_job(w: WorkerContext, job: Job) -> None:
+    if job.type == MESSAGE_JOB:
+        # User-visible actions are not retried: a retry could save twice.
+        # handle_message replies with an error message itself on failure.
+        try:
+            await handle_message(w, IncomingMessage.from_dict(job.payload))
+        finally:
+            await w.queue.ack(job)
+        return
+    if job.type == ENRICH_LINK_JOB:
+        try:
+            await enrich_link(w, int(job.payload["user_id"]), int(job.payload["item_id"]))
+        except Exception:
+            logger.exception("job %s (%s) failed on attempt %s", job.id, job.type, job.attempt)
+            if not await w.queue.retry_or_drop(job):
+                logger.error("job %s dropped after retries", job.id)
+            return
+        await w.queue.ack(job)
+        return
+    logger.error("unknown job type %s (%s)", job.type, job.id)
+    await w.queue.ack(job)
+
+
+async def consume(w: WorkerContext, consumer: str, stop: asyncio.Event) -> None:
+    while not stop.is_set():
+        try:
+            jobs = await w.queue.receive(consumer, count=1, block_ms=2000)
+        except Exception:
+            logger.exception("queue receive failed")
+            await asyncio.sleep(2)
+            continue
+        for job in jobs:
+            await run_job(w, job)
+
+
+async def reclaim_loop(w: WorkerContext, consumer: str, stop: asyncio.Event) -> None:
+    while not stop.is_set():
+        try:
+            for job in await w.queue.reclaim(consumer):
+                logger.warning("reclaimed job %s (%s)", job.id, job.type)
+                await run_job(w, job)
+        except Exception:
+            logger.exception("reclaim failed")
+        await _sleep(stop, 60)
+
+
+async def deliver_due_reminders(w: WorkerContext, now: datetime | None = None) -> int:
+    now = now or datetime.now(UTC)
+    async with transaction(w.sessions) as session:
+        due = await w.store.claim_due_reminders(session, now)
+        targets = []
+        for _reminder_id, user_id, text_ct in due:
+            user = await w.store.user_by_id(session, user_id)
+            if user is not None:
+                targets.append((user, user.cipher.decrypt(text_ct, "reminder.text")))
+    sent = 0
+    for user, text in targets:
+        adapter = w.adapters.get(user.platform)
+        if adapter is None:
+            continue
+        try:
+            await adapter.send_text(user.chat_id, snippet_reminder(text))
+            sent += 1
+        except BotApiError as exc:
+            logger.warning("reminder for user %s not delivered: %s", user.id, exc.code)
+    return sent
+
+
+async def reminder_loop(w: WorkerContext, stop: asyncio.Event, every_s: float = 15.0) -> None:
+    while not stop.is_set():
+        try:
+            await deliver_due_reminders(w)
+        except Exception:
+            logger.exception("reminder delivery failed")
+        await _sleep(stop, every_s)
+
+
+async def _sleep(stop: asyncio.Event, seconds: float) -> None:
+    with contextlib.suppress(TimeoutError):
+        await asyncio.wait_for(stop.wait(), timeout=seconds)
+
+
+async def run(w: WorkerContext, stop: asyncio.Event, concurrency: int = 4) -> None:
+    await w.queue.ensure_group()
+    base = f"{socket.gethostname()}-{os.getpid()}"
+    tasks = [asyncio.create_task(consume(w, f"{base}-{i}", stop)) for i in range(concurrency)]
+    tasks.append(asyncio.create_task(reclaim_loop(w, f"{base}-reclaim", stop)))
+    tasks.append(asyncio.create_task(reminder_loop(w, stop)))
+    logger.info("worker started with %s consumers", concurrency)
+    await stop.wait()
+    for task in tasks:
+        task.cancel()
+    await asyncio.gather(*tasks, return_exceptions=True)

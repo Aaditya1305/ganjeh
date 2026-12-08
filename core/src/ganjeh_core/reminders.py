@@ -89,7 +89,7 @@ _TIME: Final = re.compile(
     _B + r"(?:ساعت\s*)?(\d{1,2})(?:[:.](\d{2}))?\s*" + r"(صبح|ظهر|بعد از ظهر|بعدازظهر|عصر|شب)?" + _E
 )
 _TIME_REQUIRED: Final = re.compile(_B + r"ساعت\s*\d|\d{1,2}:\d{2}")
-_FILLER: Final = re.compile(r"^(?:که|برای|تا|رو|را|به|در|،|,|:|-|\s)+|(?:که|،|,|:|-|\s)+$")
+_FILLER: Final = re.compile(r"^(?:که|،|,|:|-|\s)+|(?:که|،|,|:|-|\s)+$")
 
 
 @dataclass(frozen=True)

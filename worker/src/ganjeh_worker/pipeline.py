@@ -1,0 +1,291 @@
+"""Turn incoming content into searchable, encrypted items.
+
+Long external calls (page fetch, speech-to-text, LLM) run *outside* database
+transactions: an item is created first, processed, then finalized and
+indexed in a second short transaction.
+"""
+
+from __future__ import annotations
+
+import logging
+from datetime import datetime
+
+from ganjeh_bot.adapters import BotApiError, FileTooLarge
+from ganjeh_bot.models import FileRef
+from ganjeh_core.db.models import ItemKind, ItemStatus
+from ganjeh_core.db.session import transaction
+from ganjeh_core.processing.finance import BankTransaction, parse_bank_sms
+from ganjeh_core.processing.links import Extracted, FetchError, extract_html, fetch
+from ganjeh_core.processing.pdf import PdfError, extract_pdf
+from ganjeh_core.processing.summarize import summarize
+from ganjeh_core.processing.tagging import auto_tags
+from ganjeh_core.processing.telegram_export import ImportedMessage
+from ganjeh_core.providers.stt import TranscriptionError
+from ganjeh_core.store import ItemView, UserContext
+from ganjeh_worker.context import WorkerContext
+
+logger = logging.getLogger(__name__)
+
+ENRICH_LINK_JOB = "enrich_link"
+
+
+class ItemGone(Exception):
+    """The item was deleted while it was being processed."""
+
+
+async def finalize(
+    w: WorkerContext,
+    user: UserContext,
+    item_id: int,
+    *,
+    kind: str,
+    body: str,
+    title: str | None = None,
+    summary: str | None = None,
+    url: str | None = None,
+    error: str | None = None,
+    extra_tags: tuple[str, ...] = (),
+) -> ItemView:
+    """Store processed content, tag it and (re)index it."""
+    tags = await auto_tags(kind, f"{title or ''}\n{body}", url, w.llm)
+    index_text = "\n".join(part for part in (title, summary, body, url) if part)
+    async with transaction(w.sessions) as session:
+        await w.store.update_item(
+            session,
+            user,
+            item_id,
+            status=ItemStatus.READY,
+            error=error,
+            title=title,
+            body=body,
+            summary=summary,
+            url=url,
+        )
+        await w.store.add_tags(session, user, item_id, [*tags, *extra_tags])
+        await w.search.index_item(session, user, item_id, index_text)
+        view = await w.store.get_item(session, user, item_id)
+    if view is None:
+        raise ItemGone(str(item_id))
+    return view
+
+
+async def create(
+    w: WorkerContext,
+    user: UserContext,
+    *,
+    kind: str,
+    source: str,
+    body: str | None = None,
+    url: str | None = None,
+    file_ref: str | None = None,
+    created_at: datetime | None = None,
+) -> int:
+    async with transaction(w.sessions) as session:
+        return await w.store.create_item(
+            session,
+            user,
+            kind=kind,
+            source=source,
+            body=body,
+            url=url,
+            file_ref=file_ref,
+            created_at=created_at,
+        )
+
+
+async def save_text(w: WorkerContext, user: UserContext, text: str, source: str) -> ItemView:
+    item_id = await create(w, user, kind=ItemKind.TEXT, source=source)
+    return await finalize(w, user, item_id, kind=ItemKind.TEXT, body=text)
+
+
+async def _extract_link(w: WorkerContext, url: str) -> Extracted:
+    page = await fetch(url, max_bytes=w.settings.max_link_mb * 1024 * 1024)
+    if page.content_type == "application/pdf":
+        return extract_pdf(page.body)
+    if "html" not in page.content_type and "xml" not in page.content_type:
+        raise FetchError("unsupported_content")
+    return extract_html(page.body.decode("utf-8", errors="replace"))
+
+
+async def process_link(
+    w: WorkerContext, user: UserContext, item_id: int, url: str, note: str
+) -> ItemView:
+    try:
+        extracted = await _extract_link(w, url)
+    except (FetchError, PdfError) as exc:
+        code = getattr(exc, "code", None) or "pdf_" + str(exc)
+        logger.info("link item %s not fetched: %s", item_id, code)
+        return await finalize(w, user, item_id, kind=ItemKind.LINK, body=note, url=url, error=code)
+    body = f"{note}\n\n{extracted.text}".strip() if note else extracted.text
+    summary = await summarize(extracted.text, w.llm) if extracted.text else None
+    return await finalize(
+        w,
+        user,
+        item_id,
+        kind=ItemKind.LINK,
+        body=body,
+        title=extracted.title,
+        summary=summary,
+        url=url,
+    )
+
+
+async def save_link(
+    w: WorkerContext, user: UserContext, url: str, note: str, source: str
+) -> ItemView:
+    item_id = await create(w, user, kind=ItemKind.LINK, source=source, url=url, body=note)
+    return await process_link(w, user, item_id, url, note)
+
+
+async def _download(w: WorkerContext, platform: str, file: FileRef) -> bytes:
+    adapter = w.adapters[platform]
+    return await adapter.download(file, max_bytes=w.settings.max_file_mb * 1024 * 1024)
+
+
+async def save_voice(
+    w: WorkerContext, user: UserContext, file: FileRef, caption: str, source: str
+) -> tuple[ItemView, str | None]:
+    """Returns the item and a user-facing note when transcription was not possible."""
+    item_id = await create(w, user, kind=ItemKind.VOICE, source=source, file_ref=file.file_id)
+    if w.stt is None:
+        view = await finalize(w, user, item_id, kind=ItemKind.VOICE, body=caption, error="stt_off")
+        return view, "تبدیل گفتار به متن روی این سرور فعال نیست؛ فقط خود ویس نگه داشته شد."
+    try:
+        audio = await _download(w, user.platform, file)
+        transcript = await w.stt.transcribe(
+            audio, file.file_name or "voice.ogg", file.mime_type or "audio/ogg"
+        )
+    except FileTooLarge:
+        view = await finalize(
+            w, user, item_id, kind=ItemKind.VOICE, body=caption, error="too_large"
+        )
+        return view, "ویس بزرگ‌تر از سقف مجاز بود و به متن تبدیل نشد."
+    except (TranscriptionError, BotApiError) as exc:
+        logger.warning("voice item %s not transcribed: %s", item_id, exc)
+        view = await finalize(
+            w, user, item_id, kind=ItemKind.VOICE, body=caption, error="stt_failed"
+        )
+        return view, "تبدیل ویس به متن ناموفق بود؛ ویس ذخیره شد."
+    body = f"{caption}\n\n{transcript}".strip()
+    summary = await summarize(transcript, w.llm) if len(transcript) > 400 else None
+    view = await finalize(w, user, item_id, kind=ItemKind.VOICE, body=body, summary=summary)
+    return view, None
+
+
+async def save_pdf(
+    w: WorkerContext, user: UserContext, file: FileRef, caption: str, source: str
+) -> tuple[ItemView, str | None]:
+    item_id = await create(w, user, kind=ItemKind.PDF, source=source, file_ref=file.file_id)
+    try:
+        extracted = extract_pdf(await _download(w, user.platform, file))
+    except FileTooLarge:
+        view = await finalize(
+            w,
+            user,
+            item_id,
+            kind=ItemKind.PDF,
+            body=caption,
+            title=file.file_name,
+            error="too_large",
+        )
+        return view, "فایل بزرگ‌تر از سقف مجاز (۲۰ مگابایت) بود."
+    except (PdfError, BotApiError) as exc:
+        logger.info("pdf item %s unreadable: %s", item_id, type(exc).__name__)
+        view = await finalize(
+            w,
+            user,
+            item_id,
+            kind=ItemKind.PDF,
+            body=caption,
+            title=file.file_name,
+            error="pdf_unreadable",
+        )
+        return view, "متن PDF خوانده نشد (شاید رمزدار یا اسکن‌شده است)."
+    body = f"{caption}\n\n{extracted.text}".strip()
+    summary = await summarize(extracted.text, w.llm) if extracted.text else None
+    note = (
+        None
+        if extracted.text
+        else "این PDF متن قابل‌استخراج ندارد (احتمالاً اسکن‌شده؛ OCR در نقشه‌ی راه است)."
+    )
+    view = await finalize(
+        w,
+        user,
+        item_id,
+        kind=ItemKind.PDF,
+        body=body,
+        title=extracted.title or file.file_name,
+        summary=summary,
+    )
+    return view, note
+
+
+async def save_transaction(
+    w: WorkerContext, user: UserContext, sms: str, tx: BankTransaction, source: str
+) -> ItemView:
+    item_id = await create(w, user, kind=ItemKind.TRANSACTION, source=source)
+    async with transaction(w.sessions) as session:
+        await w.store.add_transaction(session, user, item_id, tx.occurred_at, tx.to_record())
+    return await finalize(
+        w, user, item_id, kind=ItemKind.TRANSACTION, body=sms, extra_tags=(tx.bank_name or "",)
+    )
+
+
+async def import_messages(
+    w: WorkerContext, user: UserContext, messages: list[ImportedMessage], source: str
+) -> tuple[int, int, int]:
+    """Bulk import: index text now, fetch link pages later. Returns (items, links, transactions)."""
+    items = links = transactions = 0
+    for message in messages:
+        text = message.text
+        if message.file_name and message.media:
+            text = f"{text}\n[{message.media}: {message.file_name}]".strip()
+        tx = parse_bank_sms(message.text, message.date) if message.text else None
+        if tx is not None:
+            kind = ItemKind.TRANSACTION
+        elif message.urls:
+            kind = ItemKind.LINK
+        else:
+            kind = ItemKind.TEXT
+        url = message.urls[0] if message.urls else None
+        async with transaction(w.sessions) as session:
+            item_id = await w.store.create_item(
+                session,
+                user,
+                kind=kind,
+                source=source,
+                body=text,
+                url=url,
+                created_at=message.date,
+                status=ItemStatus.READY,
+            )
+            if tx is not None:
+                await w.store.add_transaction(
+                    session, user, item_id, tx.occurred_at, tx.to_record()
+                )
+                transactions += 1
+            tags = await auto_tags(kind, text, url, None)
+            await w.store.set_tags(session, user, item_id, [*tags, "واردشده"])
+            await w.search.index_item(
+                session, user, item_id, "\n".join(p for p in (text, url) if p)
+            )
+        items += 1
+        if url is not None:
+            await w.queue.enqueue(ENRICH_LINK_JOB, {"user_id": user.id, "item_id": item_id})
+            links += 1
+    return items, links, transactions
+
+
+async def enrich_link(w: WorkerContext, user_id: int, item_id: int) -> None:
+    """Background job: fetch an imported link's page and re-index the item."""
+    async with w.sessions() as session:
+        user = await w.store.user_by_id(session, user_id)
+        if user is None:
+            return
+        view = await w.store.get_item(session, user, item_id)
+    if view is None or view.url is None:
+        return
+    try:
+        await process_link(w, user, item_id, view.url, view.body or "")
+    except ItemGone:
+        return

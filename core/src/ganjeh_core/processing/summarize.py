@@ -18,7 +18,7 @@ SUMMARY_SYSTEM = (
 
 def extractive_summary(text: str, max_sentences: int = 2, max_chars: int = 320) -> str:
     """Pick the most central sentences (term-frequency centroid), in original order."""
-    candidates = [s for s in sentences(text) if len(s) > 20][:80]
+    candidates = list(dict.fromkeys(s for s in sentences(text) if len(s) > 20))[:80]
     if not candidates:
         return snippet(text, max_chars)
     doc_tf = Counter(tokenize(text))
