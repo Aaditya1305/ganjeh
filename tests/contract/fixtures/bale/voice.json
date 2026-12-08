@@ -1,0 +1,22 @@
+{
+  "update_id": 7100,
+  "message": {
+    "message_id": 12,
+    "from": {
+      "id": 222,
+      "is_bot": false,
+      "first_name": "ابوالفضل",
+      "username": "abol"
+    },
+    "chat": {
+      "id": 222,
+      "type": "private",
+      "first_name": "ابوالفضل"
+    },
+    "date": 1765180800,
+    "voice": {
+      "file_id": "VOICE1",
+      "file_unique_id": "v1"
+    }
+  }
+}

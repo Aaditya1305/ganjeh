@@ -1,0 +1,26 @@
+{
+  "update_id": 9001,
+  "message": {
+    "message_id": 11,
+    "from": {
+      "id": 111,
+      "is_bot": false,
+      "first_name": "Abol",
+      "language_code": "fa"
+    },
+    "chat": {
+      "id": 111,
+      "type": "private",
+      "first_name": "Abol"
+    },
+    "date": 1765180800,
+    "text": "/ask@GanjehBot قسط وام کی بود؟",
+    "entities": [
+      {
+        "type": "bot_command",
+        "offset": 0,
+        "length": 14
+      }
+    ]
+  }
+}

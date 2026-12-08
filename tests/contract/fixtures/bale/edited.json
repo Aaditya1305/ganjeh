@@ -1,0 +1,20 @@
+{
+  "update_id": 7102,
+  "edited_message": {
+    "message_id": 10,
+    "from": {
+      "id": 222,
+      "is_bot": false,
+      "first_name": "ابوالفضل",
+      "username": "abol"
+    },
+    "chat": {
+      "id": 222,
+      "type": "private",
+      "first_name": "ابوالفضل"
+    },
+    "date": 1765180800,
+    "edit_date": 1765180805,
+    "text": "x"
+  }
+}

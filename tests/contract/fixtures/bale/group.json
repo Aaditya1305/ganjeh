@@ -1,0 +1,19 @@
+{
+  "update_id": 7004,
+  "message": {
+    "message_id": 16,
+    "from": {
+      "id": 222,
+      "is_bot": false,
+      "first_name": "ابوالفضل",
+      "username": "abol"
+    },
+    "chat": {
+      "id": -100,
+      "type": "group",
+      "title": "g"
+    },
+    "date": 1765180800,
+    "text": "hi"
+  }
+}

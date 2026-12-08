@@ -1,0 +1,25 @@
+{
+  "update_id": 7101,
+  "message": {
+    "message_id": 15,
+    "from": {
+      "id": 222,
+      "is_bot": false,
+      "first_name": "ابوالفضل",
+      "username": "abol"
+    },
+    "chat": {
+      "id": 222,
+      "type": "private",
+      "first_name": "ابوالفضل"
+    },
+    "date": 1765180800,
+    "forward_from": {
+      "id": 5,
+      "is_bot": false,
+      "first_name": "Bank"
+    },
+    "forward_date": 1765177200,
+    "text": "بانک سامان\nبرداشت مبلغ 1,250,000ریال"
+  }
+}

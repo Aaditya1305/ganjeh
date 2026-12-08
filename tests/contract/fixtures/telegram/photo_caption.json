@@ -1,0 +1,35 @@
+{
+  "update_id": 9002,
+  "message": {
+    "message_id": 14,
+    "from": {
+      "id": 111,
+      "is_bot": false,
+      "first_name": "Abol",
+      "language_code": "fa"
+    },
+    "chat": {
+      "id": 111,
+      "type": "private",
+      "first_name": "Abol"
+    },
+    "date": 1765180800,
+    "caption": "رسید خرید",
+    "photo": [
+      {
+        "file_id": "small",
+        "file_unique_id": "s",
+        "width": 90,
+        "height": 90,
+        "file_size": 1000
+      },
+      {
+        "file_id": "big",
+        "file_unique_id": "b",
+        "width": 800,
+        "height": 800,
+        "file_size": 90000
+      }
+    ]
+  }
+}
