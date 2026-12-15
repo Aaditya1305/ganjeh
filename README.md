@@ -70,6 +70,16 @@ Commands: `/search` (or start a message with `؟`), `/ask`, `/recent`, `/tag`, `
 
 ## Search quality
 
+What makes Persian retrieval hard? The same note might say «رمز وای‌فای کافه»
+while the query says «پسورد اینترنت کافه». Compare a spelling change (`ی` vs `ي`)
+with a change of meaning-preserving phrasing: the first tests normalization,
+the second tests whether semantic search can recover the note.
+
+**Scope:** these are synthetic examples written by one author, not user traffic.
+The shipped score covers all 336 queries, including development examples.
+Use the separate 168-query held-out half to assess the selected fusion weight.
+[Dataset and split](eval/README.md) · [Saved evaluation](eval/results/e5-small-shipped.json).
+
 Measured on a frozen benchmark of **336 Persian queries** over a 142-document archive
 (hand-written keyword and paraphrase queries, plus keyboard spelling variants), with
 95% bootstrap CIs from [persianeval](https://github.com/Abolfazlrwm/persianeval):
